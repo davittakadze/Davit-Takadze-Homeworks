@@ -66,10 +66,10 @@ class MainActivity : AppCompatActivity() {
             }
 
             var text = "Anagrams:\n"
-            text += if (anagrams.isEmpty()) "None\n" else anagrams.joinToString(", ") + "\n"
+            text += if (anagrams.isEmpty()) "None\n" else anagrams
 
             text += "\nNormal words:\n"
-            text += if (normalWords.isEmpty()) "None" else normalWords.joinToString(", ")
+            text += if (normalWords.isEmpty()) "None" else normalWords
 
             binding.anagramsConteiner.text = text
         }
@@ -80,6 +80,7 @@ class MainActivity : AppCompatActivity() {
             normalWords.clear()
             anagrams.clear()
             binding.anagramsConteiner.text = ""
+            binding.hackerText.text = ""
         }
 
         // იმიტაცია უბრალოდ :D
