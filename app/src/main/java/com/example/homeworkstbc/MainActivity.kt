@@ -9,12 +9,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.view.View
 import com.example.homeworkstbc.databinding.ActivityMainBinding
+import kotlin.math.PI
 
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    private val users = mutableMapOf<String, String>()
-    private var countUsers = 0
+    private var allWords = mutableListOf<String>()
+    private var normalWords = mutableListOf<String>()
+    private var anagrams = mutableListOf<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,57 +31,61 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        binding.addBtn.setOnClickListener {
-            val inputFullName = binding.inputFullName.text.toString()
-            val inputEmail = binding.inputEmail.text.toString()
 
-            // Full name validation
-            var includesDigit = inputFullName.any { it.isDigit() }
-            var iclunesSpace = inputFullName.contains(" ")
+        binding.btnSave.setOnClickListener {
+            val textInput = binding.anagramInput.text.toString().trim()
 
-            if (includesDigit || inputFullName.length < 1 || !iclunesSpace)
-            {
-                Toast.makeText(this, "Enter correct full name", Toast.LENGTH_SHORT).show()
+            if (textInput.isEmpty()) {
+                Toast.makeText(this, "Enter correct input", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            allWords.add(textInput)
+            binding.anagramInput.text.clear()
 
-
-            // Email validation
-            val includesSymbol = inputEmail.contains("@") // includes @
-            val includesDot = inputEmail.contains(".") // includes .
-            val symbolAmountMin = inputEmail.length > 4 // min 5 symbol
-            val emailSpace = inputEmail.contains(" ")
-
-            if (!includesSymbol || !includesDot || !symbolAmountMin || emailSpace) {
-                Toast.makeText(this, "Enter correct Email", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            // Success
-            Toast.makeText(this, "User added", Toast.LENGTH_SHORT).show()
-
-            if (users.containsKey(inputEmail)) {
-                Toast.makeText(this, "User already exists", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            users[inputEmail] = inputFullName
-
-            binding.inputEmail.text.clear()
-            binding.inputFullName.text.clear()
-            countUsers++
-            binding.countUsersText.text = "Users -> $countUsers"
-
+            Toast.makeText(this, "Saved: $textInput", Toast.LENGTH_SHORT).show()
         }
 
-        binding.getUserInfoBtn.setOnClickListener {
-            val findEmail = binding.findByEmail.text.toString()
-            if (users.contains(findEmail)) {
-            binding.outputFullName.text = "Full name: ${users[findEmail]}"
-            binding.outputEmail.text = "Email: $findEmail"
-            } else {
-                Toast.makeText(this, "Email does not exists", Toast.LENGTH_SHORT).show()
+        binding.btnOutput.setOnClickListener {
+            for (i in 0 until allWords.size) {
+                var hasPair = false
+
+                for (j in 0 until allWords.size) {
+                    if (i != j) {
+                        val w1 = allWords[i].lowercase().toCharArray().sorted().joinToString("")
+                        val w2 = allWords[j].lowercase().toCharArray().sorted().joinToString("")
+
+                        if (w1 == w2) {
+                            hasPair = true
+                            break
+                        }
+                    }
+                }
+
+                if (hasPair) anagrams.add(allWords[i])
+                else normalWords.add(allWords[i])
             }
 
+            var text = "Anagrams:\n"
+            text += if (anagrams.isEmpty()) "None\n" else anagrams.joinToString(", ") + "\n"
+
+            text += "\nNormal words:\n"
+            text += if (normalWords.isEmpty()) "None" else normalWords.joinToString(", ")
+
+            binding.anagramsConteiner.text = text
         }
 
+        binding.clearBtn.setOnClickListener {
+            binding.anagramInput.text.clear()
+            allWords.clear()
+            normalWords.clear()
+            anagrams.clear()
+            binding.anagramsConteiner.text = ""
+        }
+
+        // იმიტაცია უბრალოდ :D
+        binding.btnConnect.setOnClickListener {
+            Toast.makeText(this, "Connecting to BLE device...", Toast.LENGTH_SHORT).show()
+            binding.hackerText.text = "Hello I am hacker from tbc it academy"
+        }
     }
 }
