@@ -1,20 +1,6 @@
 <resources>
     <string name="app_name">Homeworks</string>
-    <string name="profile_info">Profile Info</string>
-    <string name="email">Email</string>
-    <string name="username">Username</string>
-    <string name="first_name">First Name</string>
-    <string name="last_name">Last Name</string>
-    <string name="age">Age</string>
-    <string name="save">Save</string>
-    <string name="clear">Clear</string>
+    <string name="slogan_line1">Find Your Dream</string>
+    <string name="slogan_line2">Destination With Us</string>
 
-    <!--   result strings  -->
-
-    <string name="emailResult">Email:</string>
-    <string name="usernameResult">Username:</string>
-    <string name="firstNameResult">First Name:</string>
-    <string name="lastNameResult">Last Name:</string>
-    <string name="ageResult">Age:</string>
-    <string name="againBtn">Again</string>
 </resources>
