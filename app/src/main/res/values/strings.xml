@@ -2,5 +2,7 @@
     <string name="app_name">Homeworks</string>
     <string name="slogan_line1">Find Your Dream</string>
     <string name="slogan_line2">Destination With Us</string>
+    <string name="travel">Travel</string>
+    <string name="dream_destination">Find Your Dream Destination With Us</string>
 
 </resources>
