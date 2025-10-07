@@ -22,8 +22,6 @@ class SplashActivity : AppCompatActivity() {
             delay(1500) // შეცვალე რამდენიც გინდა (მილიწამებში)
             startActivity(Intent(this@SplashActivity, MainActivity::class.java))
             finish() // back-ზე რომ სპლეში აღარ დაბრუნდეს
-            // სურვილისამებრ: გადასვლის ანიმაცია
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
     }
 }
