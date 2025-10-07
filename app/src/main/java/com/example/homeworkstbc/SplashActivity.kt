@@ -17,11 +17,11 @@ class SplashActivity : AppCompatActivity() {
         b = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(b.root)
 
-        // 1.5 წმ ვაჩვენოთ სპლეში და ჩავრთოთ Main
         lifecycleScope.launch {
-            delay(1500) // შეცვალე რამდენიც გინდა (მილიწამებში)
+            delay(1500)
             startActivity(Intent(this@SplashActivity, MainActivity::class.java))
-            finish() // back-ზე რომ სპლეში აღარ დაბრუნდეს
+            finish()
         }
+
     }
 }
