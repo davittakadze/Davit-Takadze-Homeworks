@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Homeworks</string>
+    <string name="register">REGISTER</string>
+    <string name="photo">photo</string>
 </resources>
