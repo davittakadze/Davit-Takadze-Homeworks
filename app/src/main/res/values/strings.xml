@@ -2,4 +2,19 @@
     <string name="app_name">Homeworks</string>
     <string name="register">REGISTER</string>
     <string name="photo">photo</string>
+    <string name="log_in">LOG IN</string>
+    <string name="title_activity_login">LoginActivity</string>
+    <string name="email">email</string>
+    <string name="log_in_lower">Log in</string>
+    <string name="password">password</string>
+    <string name="register_lowercase">Register</string>
+    <string name="next">NEXT</string>
+    <string name="username">username</string>
+    <string name="terms_of_service">By signing up, you agree to Photo’s <u>Terms of Service</u> and <u>Privacy Policy</u>.</string>
+    <string name="sign_up">SIGN UP</string>
+    <string name="loged_in_successfully">Loged in Successfully</string>
+    <string name="email_or_passwod_is_incorrect">email or passwod is incorrect</string>
+    <string name="incorrect_input">Incorrect input</string>
+    <string name="enter_correct_username">Enter correct username</string>
+    <string name="signed_up_successfully">Signed up successfully</string>
 </resources>
