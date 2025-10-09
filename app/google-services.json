@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "68030167311",
+    "project_id": "davittakadze1",
+    "storage_bucket": "davittakadze1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:68030167311:android:77c40f783b1ad190ad667a",
+        "android_client_info": {
+          "package_name": "com.example.homeworkstbc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXqH9MmjYlCmlivPBdob1qav3yJspdCec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
