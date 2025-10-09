@@ -36,9 +36,11 @@ class RegisterActivity2 : AppCompatActivity() {
             val username = binding.inputUsername.text.toString()
 
             if (username.isEmpty())
-                return@setOnClickListener Toast.makeText(this,
-                    getString(R.string.enter_correct_username), Toast.LENGTH_SHORT).show()
-            Toast.makeText(this, getString(R.string.signed_up_successfully), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener showToast(getString(R.string.enter_correct_username))
+            showToast(getString(R.string.signed_up_successfully))
         }
     }
+    private fun showToast(msg: String) =
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+
 }

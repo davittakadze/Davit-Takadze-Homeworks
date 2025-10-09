@@ -38,8 +38,7 @@ class RegisterActivity : AppCompatActivity() {
             val email = binding.inputRegisterEmail.text.toString()
 
             if (!validate(password = password, email = email))
-                return@setOnClickListener Toast.makeText(this,
-                    getString(R.string.incorrect_input), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener showToast(getString(R.string.incorrect_input))
 
             val intent = Intent(this, RegisterActivity2::class.java)
             startActivity(intent)
@@ -56,4 +55,7 @@ class RegisterActivity : AppCompatActivity() {
         if (!includesSymbol || !includesPoint || includesSpace) return false
         return true
     }
+
+    private fun showToast(msg: String) =
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }

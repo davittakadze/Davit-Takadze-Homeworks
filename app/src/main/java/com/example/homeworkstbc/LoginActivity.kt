@@ -9,8 +9,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.homeworkstbc.databinding.ActivityLoginBinding
 import com.example.homeworkstbc.databinding.ActivityMainBinding
+import com.google.firebase.auth.FirebaseAuth
 
 class LoginActivity : AppCompatActivity() {
+    private lateinit var auth: FirebaseAuth
     private lateinit var binding: ActivityLoginBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,6 +20,8 @@ class LoginActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
+        auth = FirebaseAuth.getInstance()
+
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -41,9 +45,8 @@ class LoginActivity : AppCompatActivity() {
             val email = binding.inputLogInEmail.text.toString()
 
             if (validate(password = password, email = email))
-                Toast.makeText(this, getString(R.string.loged_in_successfully), Toast.LENGTH_SHORT).show()
-            else Toast.makeText(this,
-                getString(R.string.email_or_passwod_is_incorrect), Toast.LENGTH_SHORT).show()
+                showToast(getString(R.string.logged_in_successfully))
+            else showToast(getString(R.string.email_or_passwod_is_incorrect))
         }
     }
 
@@ -57,4 +60,7 @@ class LoginActivity : AppCompatActivity() {
         if (!includesSymbol || !includesPoint || includesSpace) return false
         return true
     }
+
+    private fun showToast(msg: String) =
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }
