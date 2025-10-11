@@ -7,11 +7,15 @@
     <string name="user_does_not_exist">User does not exist</string>
     <string name="enter_new_information">Enter new information</string>
     <string name="done">done</string>
-    <string name="enter_user_s_email_to_update">Search user\'s Email to update</string>
+    <string name="enter_user_s_email_to_update">Search for the user\'s Email to update</string>
     <string name="add_user">Add User</string>
     <string name="remove_user">Remove User</string>
     <string name="update_user">Update User</string>
-    <string name="number_of_active_users">Number of active users: 0</string>
-    <string name="number_of_deleted_users">Number of deleted users: 0</string>
+    <string name="number_of_active_users">Number of active users: </string>
+    <string name="number_of_deleted_users">Number of deleted users: </string>
     <string name="search">search</string>
+    <string name="user_added_successfully">User added successfully</string>
+    <string name="user_already_exists">User already exists</string>
+    <string name="enter_user_s_email_to_delete">Enter user\'s email to delete</string>
+    <string name="user_deleted_successfully">User deleted successfully</string>
 </resources>

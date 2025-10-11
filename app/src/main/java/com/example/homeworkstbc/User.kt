@@ -1,5 +1,20 @@
 package com.example.homeworkstbc
 
+object UserRepository {
+    val usersContainer = mutableMapOf<String, User>()
+    var numberOfActiveUsers = 0
+    var numberOfDeletedUsers = 0
+    fun addUser(firstName: String, lastName: String, age: String, email: String) {
+        usersContainer[email] = User(firstName, lastName, age, email)
+    }
+    fun removeUser(email: String) {
+        usersContainer.remove(email)
+    }
+    fun updateUser(firstName: String, lastName: String, age: String, email: String) {
+        usersContainer[email] = User(firstName, lastName, age, email)
+    }
+}
+
 data class User(
     val firstName: String,
     val lastName: String,
