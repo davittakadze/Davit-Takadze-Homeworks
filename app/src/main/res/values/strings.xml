@@ -11,7 +11,7 @@
     <string name="add_user">Add User</string>
     <string name="remove_user">Remove User</string>
     <string name="update_user">Update User</string>
-    <string name="number_of_active_users">Number of active users:</string>
-    <string name="number_of_deleted_users">Number of deleted users:</string>
+    <string name="number_of_active_users">Number of active users: 0</string>
+    <string name="number_of_deleted_users">Number of deleted users: 0</string>
     <string name="search">search</string>
 </resources>

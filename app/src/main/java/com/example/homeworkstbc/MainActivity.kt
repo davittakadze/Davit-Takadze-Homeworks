@@ -14,6 +14,7 @@ import com.example.homeworkstbc.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private val usersContainer = mutableMapOf<String, User>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,14 +28,27 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val firstName = binding.inputFirstName.text.toString()
+        val lastName = binding.inputLastName.text.toString()
+        val age = binding.inputAge.text.toString()
+        val email = binding.inputEmail.text.toString()
 
-        listeners()
+
+        listeners(firstName, lastName, age, email)
     }
 
-    private fun listeners() {
+    private fun listeners(firstName: String, lastName: String, age: String, email: String) {
         binding.btnUpdateUser.setOnClickListener {
             val intent = Intent(this, UpdateUserActivity::class.java)
             startActivity(intent)
+        }
+
+        binding.btnAdd.setOnClickListener {
+            usersContainer[email] = User(firstName, lastName, age, email)
+        }
+
+        binding.btnRemove.setOnClickListener {
+            binding.alertTextAddRemoveUser.text = "${usersContainer[email]}"
         }
     }
 }
