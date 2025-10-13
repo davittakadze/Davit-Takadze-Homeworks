@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.homeworkstbc.databinding.ActivityMainBinding
 import com.example.homeworkstbc.databinding.ActivityUpdateUserBinding
+import com.google.android.material.snackbar.Snackbar
 
 class UpdateUserActivity : AppCompatActivity() {
     private lateinit var binding: ActivityUpdateUserBinding
@@ -68,10 +69,6 @@ class UpdateUserActivity : AppCompatActivity() {
         }
 
         return true
-    }
-
-    private fun showToast(text: String) {
-        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
     }
 
 }
