@@ -1,0 +1,75 @@
+package com.example.homeworkstbc
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.homeworkstbc.databinding.ActivityAddUserBinding
+
+class AddUserActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityAddUserBinding
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        binding = ActivityAddUserBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        listeners()
+
+    }
+
+    private fun listeners() {
+        binding.btnAdd.setOnClickListener {
+            addUserInput()
+
+//            val intent = Intent(this, MainActivity::class.java)
+//            startActivity(intent)
+        }
+
+    }
+
+    private fun validate(firstName: String, lastName: String, age: String, email: String) : Boolean {
+        if (firstName.isEmpty() || lastName.isEmpty() || age.isEmpty() || email.isEmpty()){
+            binding.root.showSnackBar("Fill all fields")
+            return false
+        }
+
+        if (!email.contains('@') || !email.contains('.') || email.contains(' ')) {
+            binding.root.showSnackBar("Enter correct email")
+            return false
+        }
+
+        return true
+    }
+
+    private fun addUserInput() {
+        val firstName = binding.inputFirstName.text.toString()
+        val lastName = binding.inputLastName.text.toString()
+        val age = binding.inputAge.text.toString()
+        val email = binding.inputEmail.text.toString()
+
+        if(!validate(firstName, lastName, age, email)) return
+
+        if (UserRepository.usersContainer.containsKey(email)) {
+            binding.alertTextAddUser.setTextColor(getColor(R.color.red))
+            binding.alertTextAddUser.text = getString(R.string.user_already_exists)
+        } else {
+            binding.alertTextAddUser.setTextColor(getColor(R.color.green))
+            binding.alertTextAddUser.text = getString(R.string.user_added_successfully)
+        }
+
+        UserRepository.addUser(firstName, lastName, age, email)
+    }
+}

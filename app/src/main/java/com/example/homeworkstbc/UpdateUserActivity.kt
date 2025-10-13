@@ -53,7 +53,7 @@ class UpdateUserActivity : AppCompatActivity() {
             if(!validateNewInputs(firstName, lastName, age, email)) return@setOnClickListener
 
             UserRepository.updateUser(firstName, lastName, age, email)
-            showToast("User updated successfully")
+            binding.root.showSnackBar("User updated successfully")
 
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
@@ -64,7 +64,7 @@ class UpdateUserActivity : AppCompatActivity() {
 
     private fun validateNewInputs(firstName: String, lastName: String, age: String, email: String): Boolean {
         if (firstName.isEmpty() || lastName.isEmpty() || age.isEmpty() || email.isEmpty()){
-            showToast("Fill all fields")
+            binding.root.showSnackBar("Fill all fields")
             return false
         }
 

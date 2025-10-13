@@ -1,5 +1,8 @@
 package com.example.homeworkstbc
 
+import android.view.View
+import com.google.android.material.snackbar.Snackbar
+
 object UserRepository {
     val usersContainer = mutableMapOf<String, User>()
     var numberOfActiveUsers = 0
@@ -14,6 +17,12 @@ object UserRepository {
         usersContainer[email] = User(firstName, lastName, age, email)
     }
 }
+
+fun View.showSnackBar(title: String, duration: Int = Snackbar.LENGTH_SHORT) {
+    Snackbar.make(this, title, duration).show()
+}
+
+
 
 data class User(
     val firstName: String,

@@ -41,7 +41,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnAdd.setOnClickListener {
-            addUserInput()
+            val intent = Intent(this, AddUserActivity::class.java)
+            startActivity(intent)
+//            addUserInput()
         }
 
         binding.btnRemove.setOnClickListener {
@@ -52,47 +54,37 @@ class MainActivity : AppCompatActivity() {
 
     private fun validate(firstName: String, lastName: String, age: String, email: String) : Boolean {
         if (firstName.isEmpty() || lastName.isEmpty() || age.isEmpty() || email.isEmpty()){
-            showToast("Fill all fields")
+            binding.root.showSnackBar("Fill all fields")
             return false
         }
 
         if (!email.contains('@') || !email.contains('.') || email.contains(' ')) {
-            showToast("Enter correct email")
+            binding.root.showSnackBar("Enter correct email")
             return false
         }
 
         return true
     }
 
-    @SuppressLint("SetTextI18n")
-    private fun addUserInput() {
-        val firstName = binding.inputFirstName.text.toString()
-        val lastName = binding.inputLastName.text.toString()
-        val age = binding.inputAge.text.toString()
-        val email = binding.inputEmail.text.toString()
+//    @SuppressLint("SetTextI18n")
+//    private fun addUserInput() {
+//        val firstName = binding.inputFirstName.text.toString()
+//        val lastName = binding.inputLastName.text.toString()
+//        val age = binding.inputAge.text.toString()
+//        val email = binding.inputEmail.text.toString()
 
-        if(!validate(firstName, lastName, age, email)) return
+//        if(!validate(firstName, lastName, age, email)) return
 
-        if (UserRepository.usersContainer.containsKey(email)) {
-            binding.alertTextAddUser.setTextColor(getColor(R.color.red))
-            binding.alertTextAddUser.text = getString(R.string.user_already_exists)
-        } else {
-            binding.alertTextAddUser.setTextColor(getColor(R.color.green))
-            binding.alertTextAddUser.text = getString(R.string.user_added_successfully)
-            binding.numberOfActive.text = "${getString(R.string.number_of_active_users)} ${++UserRepository.numberOfActiveUsers}"
-            binding.numberOfDeleted.text = "${getString(R.string.number_of_deleted_users)} ${UserRepository.numberOfDeletedUsers}"
-        }
-
-        UserRepository.addUser(firstName, lastName, age, email)
-    }
-
-    private fun showToast(text: String) {
-        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun onStart() {
-        super.onStart()
-        binding.numberOfActive.text = "${getString(R.string.number_of_active_users)} ${UserRepository.numberOfActiveUsers}"
-        binding.numberOfDeleted.text = "${getString(R.string.number_of_deleted_users)} ${UserRepository.numberOfDeletedUsers}"
-    }
+//        if (UserRepository.usersContainer.containsKey(email)) {
+//            binding.alertTextAddUser.setTextColor(getColor(R.color.red))
+//            binding.alertTextAddUser.text = getString(R.string.user_already_exists)
+//        } else {
+//            binding.alertTextAddUser.setTextColor(getColor(R.color.green))
+//            binding.alertTextAddUser.text = getString(R.string.user_added_successfully)
+//            binding.numberOfActive.text = "${getString(R.string.number_of_active_users)} ${++UserRepository.numberOfActiveUsers}"
+//            binding.numberOfDeleted.text = "${getString(R.string.number_of_deleted_users)} ${UserRepository.numberOfDeletedUsers}"
+//        }
+//
+//        UserRepository.addUser(firstName, lastName, age, email)
+//    }
 }
