@@ -2,6 +2,7 @@ package com.example.homeworkstbc
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
@@ -29,45 +30,60 @@ class UpdateUserActivity : AppCompatActivity() {
             insets
         }
 
-        listeners()
+        setup()
     }
 
-    private fun listeners() {
-        binding.btnSearch.setOnClickListener {
-            val email = binding.searchEmail.text.toString()
+    private fun setup() {
+        intent.extras?.let {
+            val key = it.keySet().first()
+            val user = it.getParcelable<User>(key)
 
-            if (!validateSearchEmail(email)) {
-                binding.alertTextUserSearch.visibility = View.VISIBLE
-                return@setOnClickListener
-            }
-            binding.alertTextUserSearch.visibility = View.GONE
-            binding.updateInfoContainer.visibility = View.VISIBLE
-        }
+            binding.updateInputFirstName.setText(user?.firstName)
+            binding.updateInputLastName.setText(user?.lastName)
+            binding.updateInputAge.setText(user?.age)
+            binding.updateInputEmail.setText(user?.email)
 
-        binding.btnDone.setOnClickListener {
-            val firstName = binding.updateInputFirstName.text.toString()
-            val lastName = binding.updateInputLastName.text.toString()
-            val age = binding.updateInputAge.text.toString()
-            val email = binding.searchEmail.text.toString()
-
-            if(!validateNewInputs(firstName, lastName, age, email)) return@setOnClickListener
-
-            UserRepository.updateUser(firstName, lastName, age, email)
-            binding.root.showSnackBar("User updated successfully")
-
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
+            listeners(key)
         }
     }
 
-    private fun validateSearchEmail(email: String): Boolean = UserRepository.usersContainer.containsKey(email)
 
-    private fun validateNewInputs(firstName: String, lastName: String, age: String, email: String): Boolean {
-        if (firstName.isEmpty() || lastName.isEmpty() || age.isEmpty() || email.isEmpty()){
-            binding.root.showSnackBar("Fill all fields")
+    private fun listeners(key: String) = with(binding) {
+        btnUpdate.setOnClickListener {
+            val firstName = updateInputFirstName.text.toString()
+            val lastName = updateInputLastName.text.toString()
+            val age = updateInputAge.text.toString()
+            val email = updateInputEmail.text.toString()
+
+            if (!validate(firstName,lastName,age,email)) return@setOnClickListener
+
+            UserManager.updateUser(firstName,lastName,age,email)
+            backToMainActivity()
+        }
+
+        btnDelete.setOnClickListener {
+            UserManager.removeUser(key)
+            UserManager.numberOfActiveUsers--
+            UserManager.numberOfDeletedUsers++
+
+            backToMainActivity()
+
+        }
+    }
+
+    private fun backToMainActivity() {
+        val resultIntent = Intent().apply {
+            putExtra("isUpdateSuccess", true)
+        }
+        setResult(RESULT_OK, resultIntent)
+        finish()
+    }
+
+    private fun validate(firstName: String, lastName: String, age: String, email: String): Boolean {
+        if (firstName.isEmpty() || lastName.isEmpty() || age.isEmpty() || email.isEmpty()) {
+            binding.root.showSnackBar(getString(R.string.fill_all_fields))
             return false
         }
-
         return true
     }
 

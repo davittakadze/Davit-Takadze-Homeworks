@@ -5,7 +5,7 @@
     <string name="last_name">Last Name</string>
     <string name="first_name">First Name</string>
     <string name="user_does_not_exist">User does not exist</string>
-    <string name="enter_new_information">Enter new information</string>
+    <string name="enter_new_information">Update information</string>
     <string name="done">done</string>
     <string name="enter_user_s_email_to_update">Search for the user\'s Email to update</string>
     <string name="add_user">Add User</string>
@@ -18,4 +18,11 @@
     <string name="user_already_exists">User already exists</string>
     <string name="enter_user_s_email_to_delete">Enter user\'s email to delete</string>
     <string name="user_deleted_successfully">User deleted successfully</string>
+    <string name="there_are_no_users">There are no users</string>
+    <string name="delete_user">delete user</string>
+    <string name="completed">Completed!</string>
+    <string name="do_you_want_to_add_user">Do you want to add user?</string>
+    <string name="do_you_want_to_update_user">Do you want to update user?</string>
+    <string name="fill_all_fields">Fill all fields</string>
+    <string name="enter_correct_email">Enter correct email</string>
 </resources>

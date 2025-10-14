@@ -1,9 +1,12 @@
 package com.example.homeworkstbc
 
+import android.annotation.SuppressLint
+import android.os.Parcelable
 import android.view.View
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.parcelize.Parcelize
 
-object UserRepository {
+object UserManager {
     val usersContainer = mutableMapOf<String, User>()
     var numberOfActiveUsers = 0
     var numberOfDeletedUsers = 0
@@ -22,10 +25,10 @@ fun View.showSnackBar(title: String, duration: Int = Snackbar.LENGTH_SHORT) {
     Snackbar.make(this, title, duration).show()
 }
 
-
-
+@Parcelize
 data class User(
     val firstName: String,
     val lastName: String,
     val age: String,
-    val email: String)
+    val email: String
+) : Parcelable
