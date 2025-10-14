@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.homeworkstbc.databinding.ActivityAddUserBinding
+import android.util.Patterns
 
 class AddUserActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddUserBinding
@@ -33,9 +34,6 @@ class AddUserActivity : AppCompatActivity() {
     private fun listeners() {
         binding.btnAdd.setOnClickListener {
             addUserInput()
-
-//            val intent = Intent(this, MainActivity::class.java)
-//            startActivity(intent)
         }
 
     }
@@ -46,7 +44,7 @@ class AddUserActivity : AppCompatActivity() {
             return false
         }
 
-        if (!email.contains('@') || !email.contains('.') || email.contains(' ')) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.root.showSnackBar("Enter correct email")
             return false
         }
@@ -68,8 +66,14 @@ class AddUserActivity : AppCompatActivity() {
         } else {
             binding.alertTextAddUser.setTextColor(getColor(R.color.green))
             binding.alertTextAddUser.text = getString(R.string.user_added_successfully)
+
+            UserRepository.addUser(firstName, lastName, age, email)
+
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+
         }
 
-        UserRepository.addUser(firstName, lastName, age, email)
+
     }
 }
