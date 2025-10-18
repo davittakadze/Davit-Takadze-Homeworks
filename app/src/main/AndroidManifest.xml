@@ -15,9 +15,6 @@
             android:name=".AddUserActivity"
             android:exported="false" />
         <activity
-            android:name=".RemoveUserActivity"
-            android:exported="false" />
-        <activity
             android:name=".UpdateUserActivity"
             android:exported="false" />
         <activity

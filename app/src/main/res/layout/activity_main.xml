@@ -9,81 +9,14 @@
     android:orientation="vertical"
     android:background="@drawable/android_bg"
     android:padding="24dp">
-    <TextView
-        android:id="@+id/numberOfActive"
+
+    <androidx.fragment.app.FragmentContainerView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/number_of_active_users"
-        android:fontFamily="@font/comfortaa"
-        android:textStyle="bold"
-        android:textSize="17sp"
-        android:layout_marginTop="30dp"
-        android:layout_marginHorizontal="10dp" />
-
-    <TextView
-        android:id="@+id/numberOfDeleted"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/number_of_deleted_users"
-        android:textStyle="bold"
-        android:fontFamily="@font/comfortaa"
-        android:textSize="17sp"
-        android:layout_marginTop="15dp"
-        android:layout_marginHorizontal="10dp" />
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginTop="100dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/do_you_want_to_add_user"
-            android:textAlignment="center"
-            android:textStyle="bold"
-            android:fontFamily="@font/comfortaa"
-            android:textSize="17sp"/>
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnAdd"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="10dp"
-            android:text="@string/add_user"
-            android:textAllCaps="false"
-            android:layout_weight="1"
-            android:textColor="@color/white"
-            android:background="@drawable/button_shape"
-            />
-
-
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/do_you_want_to_update_user"
-            android:textAlignment="center"
-            android:fontFamily="@font/comfortaa"
-            android:textSize="17sp"
-            android:layout_marginTop="30dp"
-            android:textStyle="bold"/>
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnUpdateUser"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="10dp"
-            android:layout_weight="1"
-            android:text="@string/update_user"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:background="@drawable/button_shape"
-            />
-
-    </LinearLayout>
+        android:layout_height="match_parent"
+        android:id="@+id/my_nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        app:navGraph="@navigation/nav_graph"
+        app:defaultNavHost="true"
+        />
 
 </androidx.appcompat.widget.LinearLayoutCompat>
