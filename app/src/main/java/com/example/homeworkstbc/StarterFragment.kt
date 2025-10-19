@@ -21,7 +21,6 @@ class StarterFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         _binding = FragmentStarterBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -42,18 +41,13 @@ class StarterFragment : Fragment() {
 
             val randomUser = UserManager.usersContainer.entries.random()
 
-            val bundle = Bundle().apply {
-                putParcelable("user", randomUser.value)
-            }
-
-            findNavController().navigate(
-                R.id.action_starterFragment_to_updateUserFragment,
-                bundle
-            )
+            val action = StarterFragmentDirections.actionStarterFragmentToUpdateUserFragment(randomUser.value)
+            findNavController().navigate(action)
         }
 
         btnAdd.setOnClickListener {
-            findNavController().navigate(R.id.action_starterFragment_to_addUserFragment)
+            val action = StarterFragmentDirections.actionStarterFragmentToAddUserFragment()
+            findNavController().navigate(action)
         }
     }
 

@@ -27,4 +27,5 @@
     <string name="enter_correct_email">Enter correct email</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="user_updated_successfully">User updated successfully</string>
 </resources>

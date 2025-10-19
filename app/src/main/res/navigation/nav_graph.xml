@@ -9,7 +9,11 @@
         android:id="@+id/addUserFragment"
         android:name="com.example.homeworkstbc.AddUserFragment"
         android:label="fragment_add_user"
-        tools:layout="@layout/fragment_add_user" />
+        tools:layout="@layout/fragment_add_user" >
+        <action
+            android:id="@+id/action_addUserFragment_to_starterFragment"
+            app:destination="@id/starterFragment" />
+    </fragment>
     <fragment
         android:id="@+id/starterFragment"
         android:name="com.example.homeworkstbc.StarterFragment"
@@ -26,5 +30,12 @@
         android:id="@+id/updateUserFragment"
         android:name="com.example.homeworkstbc.UpdateUserFragment"
         android:label="fragment_update_user"
-        tools:layout="@layout/fragment_update_user" />
+        tools:layout="@layout/fragment_update_user" >
+        <argument
+            android:name="user"
+            app:argType="com.example.homeworkstbc.User"/>
+        <action
+            android:id="@+id/action_updateUserFragment_to_starterFragment"
+            app:destination="@id/starterFragment" />
+    </fragment>
 </navigation>
