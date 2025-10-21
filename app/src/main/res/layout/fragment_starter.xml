@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".StarterFragment">
+    tools:context=".screen.starter_screen.StarterFragment">
 
     <TextView
         android:id="@+id/numberOfActive"
@@ -60,7 +60,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/do_you_want_to_update_user"
+            android:text="@string/do_you_want_to_see_users"
             android:textAlignment="center"
             android:fontFamily="@font/comfortaa"
             android:textSize="17sp"
@@ -68,12 +68,12 @@
             android:textStyle="bold"/>
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnUpdateUser"
+            android:id="@+id/btnViewUsers"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="10dp"
             android:layout_weight="1"
-            android:text="@string/update_user"
+            android:text="@string/view_users"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:background="@drawable/button_shape"

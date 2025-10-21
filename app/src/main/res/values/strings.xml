@@ -11,8 +11,8 @@
     <string name="add_user">Add User</string>
     <string name="remove_user">Remove User</string>
     <string name="update_user">Update User</string>
-    <string name="number_of_active_users">Number of active users: </string>
-    <string name="number_of_deleted_users">Number of deleted users: </string>
+    <string name="number_of_active_users">Number of active users: %1$d</string>
+    <string name="number_of_deleted_users">Number of deleted users: %1$d</string>
     <string name="search">search</string>
     <string name="user_added_successfully">User added successfully</string>
     <string name="user_already_exists">User already exists</string>
@@ -25,7 +25,13 @@
     <string name="do_you_want_to_update_user">Do you want to update user?</string>
     <string name="fill_all_fields">Fill all fields</string>
     <string name="enter_correct_email">Enter correct email</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="user_updated_successfully">User updated successfully</string>
+    <string name="view_users">View Users</string>
+    <string name="do_you_want_to_see_users">Do you want to see users?</string>
+    <string name="list_of_users_is_empty">List of users is empty</string>
+    <string name="last_name_ph">Last Name: %1$s</string>
+    <string name="first_name_ph">Last Name: %1$s</string>
+    <string name="email_ph">Email: %1$s</string>
+    <string name="age_ph">Age: %1$s</string>
 </resources>
