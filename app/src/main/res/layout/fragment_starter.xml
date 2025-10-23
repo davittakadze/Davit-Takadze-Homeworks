@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".StarterFragment">
+    android:background="@color/app_background"
+    tools:context=".screen.StarterFragment">
 
     <HorizontalScrollView
         android:id="@+id/categoryScrollView"
@@ -31,7 +32,7 @@
                 android:id="@+id/chipAll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="All"
+                android:text="@string/all"
                 android:checked="true"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 android:textColor="@color/chip_color_text_selector"
@@ -43,7 +44,7 @@
                 android:id="@+id/chipParty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🎉 Party"
+                android:text="@string/party"
                 app:chipCornerRadius="10dp"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 android:textColor="@color/chip_color_text_selector"
@@ -54,7 +55,7 @@
                 android:id="@+id/chipCamping"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🏕️ Camping"
+                android:text="@string/camping"
                 app:chipCornerRadius="10dp"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 android:textColor="@color/chip_color_text_selector"
@@ -62,10 +63,10 @@
 
             <com.google.android.material.chip.Chip
                 style="@style/Widget.MaterialComponents.Chip.Choice"
-                android:id="@+id/chipSport"
+                android:id="@+id/chipBeach"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🏖️ Beach"
+                android:text="@string/beach"
                 app:chipCornerRadius="10dp"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 android:textColor="@color/chip_color_text_selector"
@@ -76,7 +77,7 @@
     </HorizontalScrollView>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewProducts"
+        android:id="@+id/rvItems"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="16dp"

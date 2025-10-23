@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/starterFragment"
-        android:name="com.example.homeworkstbc.StarterFragment"
+        android:name="com.example.homeworkstbc.screen.StarterFragment"
         android:label="fragment_starter"
         tools:layout="@layout/fragment_starter" />
 </navigation>
