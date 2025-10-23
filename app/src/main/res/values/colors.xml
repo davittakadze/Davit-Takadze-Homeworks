@@ -4,4 +4,6 @@
     <color name="white">#FFFFFFFF</color>
     <color name="item_card_background">#EDF1FA</color>
     <color name="transparent">#00000000</color>
+    <color name="title_color">#96A7AF</color>
+    <color name="app_background">#22343C</color>
 </resources>
