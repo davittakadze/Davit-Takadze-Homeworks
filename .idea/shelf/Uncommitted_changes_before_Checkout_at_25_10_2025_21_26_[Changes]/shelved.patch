@@ -1,0 +1,58 @@
+Index: app/src/main/java/com/example/homeworkstbc/screen/ProductItem.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.homeworkstbc.screen\r\n\r\nimport android.os.Parcelable\r\nimport kotlinx.parcelize.Parcelize\r\n\r\n@Parcelize\r\ndata class ProductItem (\r\n    val image: Int,\r\n    val title: String,\r\n    val price: String,\r\n    val categoryType: String\r\n) : Parcelable
+===================================================================
+diff --git a/app/src/main/java/com/example/homeworkstbc/screen/ProductItem.kt b/app/src/main/java/com/example/homeworkstbc/screen/ProductItem.kt
+--- a/app/src/main/java/com/example/homeworkstbc/screen/ProductItem.kt	(revision 48653a0313441f084f41eaee5a41a03028485b25)
++++ b/app/src/main/java/com/example/homeworkstbc/screen/ProductItem.kt	(date 1761283435439)
+@@ -1,11 +1,12 @@
+ package com.example.homeworkstbc.screen
+ 
+ import android.os.Parcelable
++import androidx.annotation.DrawableRes
+ import kotlinx.parcelize.Parcelize
+ 
+ @Parcelize
+ data class ProductItem (
+-    val image: Int,
++    @DrawableRes val image: Int,
+     val title: String,
+     val price: String,
+     val categoryType: String
+Index: app/src/main/java/com/example/homeworkstbc/screen/StarterFragment.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.homeworkstbc.screen\r\n\r\nimport androidx.recyclerview.widget.GridLayoutManager\r\nimport com.example.homeworkstbc.screen.Adapter\r\nimport com.example.homeworkstbc.screen.ProductItem\r\nimport com.example.homeworkstbc.R\r\nimport com.example.homeworkstbc.common.BaseFragment\r\nimport com.example.homeworkstbc.databinding.FragmentStarterBinding\r\n\r\nclass StarterFragment : BaseFragment<FragmentStarterBinding>(FragmentStarterBinding::inflate) {\r\n    private lateinit var products: List<ProductItem>\r\n\r\n    val adapter: Adapter by lazy { Adapter() }\r\n\r\n    override fun bind() = with(binding) {\r\n        rvItems.layoutManager = GridLayoutManager(requireContext(), 2)\r\n        rvItems.adapter = adapter\r\n\r\n        products = mutableListOf(\r\n            ProductItem(\r\n                R.drawable.camping1, getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price), \"camping\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.camping2,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"camping\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.party1,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"party\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.party2,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"party\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.camping1,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"camping\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.camping2,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"camping\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.party1,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"party\"\r\n            ),\r\n            ProductItem(\r\n                R.drawable.party2,\r\n                getString(R.string.belt_suit_blazer),\r\n                getString(R.string.price),\r\n                \"party\"\r\n            ),\r\n        )\r\n\r\n        adapter.submitList(products)\r\n\r\n    }\r\n\r\n    override fun listeners() = with(binding) {\r\n        chipGroupCategories.setOnCheckedStateChangeListener { _, checkedIds ->\r\n            val selectedCategory = when (checkedIds.firstOrNull()) {\r\n                R.id.chipAll -> \"All\"\r\n                R.id.chipCamping -> \"camping\"\r\n                R.id.chipParty -> \"party\"\r\n                R.id.chipBeach -> \"beach\"\r\n                else -> \"All\"\r\n            }\r\n\r\n            val filtered = if (selectedCategory == \"All\") products\r\n            else products.filter { it.categoryType == selectedCategory }\r\n\r\n            adapter.submitList(filtered)\r\n        }\r\n    }\r\n}
+===================================================================
+diff --git a/app/src/main/java/com/example/homeworkstbc/screen/StarterFragment.kt b/app/src/main/java/com/example/homeworkstbc/screen/StarterFragment.kt
+--- a/app/src/main/java/com/example/homeworkstbc/screen/StarterFragment.kt	(revision 48653a0313441f084f41eaee5a41a03028485b25)
++++ b/app/src/main/java/com/example/homeworkstbc/screen/StarterFragment.kt	(date 1761283435426)
+@@ -10,7 +10,7 @@
+ class StarterFragment : BaseFragment<FragmentStarterBinding>(FragmentStarterBinding::inflate) {
+     private lateinit var products: List<ProductItem>
+ 
+-    val adapter: Adapter by lazy { Adapter() }
++    private val adapter: Adapter by lazy { Adapter() }
+ 
+     override fun bind() = with(binding) {
+         rvItems.layoutManager = GridLayoutManager(requireContext(), 2)
+Index: app/src/main/java/com/example/homeworkstbc/common/BaseFragment.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.homeworkstbc.common\r\n\r\nimport android.os.Bundle\r\nimport android.view.LayoutInflater\r\nimport android.view.View\r\nimport android.view.ViewGroup\r\nimport androidx.fragment.app.Fragment\r\nimport androidx.viewbinding.ViewBinding\r\n\r\nabstract class BaseFragment<VB : ViewBinding>(val inflate: (LayoutInflater, ViewGroup?, Boolean) -> VB) :\r\n    Fragment() {\r\n    private var _binding: VB? = null\r\n    protected val binding get() = _binding!!\r\n\r\n    override fun onCreateView(\r\n        inflater: LayoutInflater, container: ViewGroup?,\r\n        savedInstanceState: Bundle?\r\n    ): View? {\r\n        _binding = inflate.invoke(inflater, container, false)\r\n        return binding.root\r\n    }\r\n\r\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\r\n        super.onViewCreated(view, savedInstanceState)\r\n        listeners()\r\n        bind()\r\n    }\r\n\r\n    abstract protected fun bind()\r\n    abstract protected fun listeners()\r\n\r\n    override fun onDestroyView() {\r\n        super.onDestroyView()\r\n        _binding = null\r\n    }\r\n}
+===================================================================
+diff --git a/app/src/main/java/com/example/homeworkstbc/common/BaseFragment.kt b/app/src/main/java/com/example/homeworkstbc/common/BaseFragment.kt
+--- a/app/src/main/java/com/example/homeworkstbc/common/BaseFragment.kt	(revision 48653a0313441f084f41eaee5a41a03028485b25)
++++ b/app/src/main/java/com/example/homeworkstbc/common/BaseFragment.kt	(date 1761283435447)
+@@ -26,8 +26,8 @@
+         bind()
+     }
+ 
+-    abstract protected fun bind()
+-    abstract protected fun listeners()
++    protected abstract fun bind()
++    protected abstract fun listeners()
+ 
+     override fun onDestroyView() {
+         super.onDestroyView()
