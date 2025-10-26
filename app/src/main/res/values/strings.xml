@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">Homeworks</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="delivery_address">Delivery address</string>
+    <string name="add">add</string>
+    <string name="full_address">Full Address</string>
+    <string name="title">Title</string>
+    <string name="submit">Submit</string>
+    <string name="meskhishvilis_11_111">meskhishvilis 11-111</string>
+    <string name="leonidze">leonidze</string>
+    <string name="friend_s_home">friend\'s home</string>
+    <string name="my_home">My Home</string>
+    <string name="fill_all_fields">Fill all fields</string>
+    <string name="add_new_address">Add new address</string>
+    <string name="send_to">SEND TO</string>
+    <string name="edit">Edit</string>
 </resources>
