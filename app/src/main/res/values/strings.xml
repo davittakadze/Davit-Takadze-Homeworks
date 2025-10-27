@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Homeworks</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="select_the_number_of_drawers">Select the number of drawers</string>
+    <string name="_3x3_9_drawer">3x3 (9 drawer)</string>
+    <string name="_4x4_16_drawer">4x4 (16 drawer)</string>
+    <string name="_5x5_25_drawer">5x5 (25 drawer)</string>
+    <string name="start_game">Start Game</string>
+    <string name="reset_game">Reset Game</string>
+    <string name="player_x_s_turn">Player X\'s Turn</string>
+    <string name="player_s_turn">Player %1$s\'s Turn</string>
+    <string name="player_wins">Player %1$s Wins!</string>
+    <string name="it_s_a_draw">It\'s a Draw!</string>
+    <string name="change_player">Player %1$s\'s Turn</string>
+    <string name="player_x_turn">Player %1$s\'s Turn</string>
 </resources>

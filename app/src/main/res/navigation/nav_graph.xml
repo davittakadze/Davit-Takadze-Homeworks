@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/nav_graph">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/starterFragment">
+
+    <fragment
+        android:id="@+id/starterFragment"
+        android:name="com.example.homeworkstbc.screen.StarterFragment"
+        android:label="fragment_starter"
+        tools:layout="@layout/fragment_starter" >
+        <action
+            android:id="@+id/action_starterFragment_to_ticTacFragment"
+            app:destination="@id/ticTacFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/ticTacFragment"
+        android:name="com.example.homeworkstbc.screen.TicTacFragment"
+        android:label="fragment_tic_tac"
+        tools:layout="@layout/fragment_tic_tac">
+        <argument
+            android:name="GRID_SIZE"
+            app:argType="integer" />
+    </fragment>
 
 </navigation>
