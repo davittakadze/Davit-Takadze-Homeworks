@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Homeworks</string>
+    <string name="my_orders">My Orders</string>
+    <string name="tracking_number">Tracking number:</string>
+    <string name="quanlity">Quanlity:</string>
+    <string name="details">Details</string>
+    <string name="subtotal">Subtotal:</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="change_order_status">Change order status</string>
+    <string name="canceled">Canceled</string>
+    <string name="delivered">Delivered</string>
 </resources>
