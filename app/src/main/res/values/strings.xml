@@ -1,3 +1,23 @@
 <resources>
     <string name="app_name">Homeworks</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="qty">Qty = %1$s</string>
+    <string name="my_orders">My Orders</string>
+    <string name="how_is_your_order">How is your order?</string>
+    <string name="please_give_your_rating_amp_also_your_review"><![CDATA[Please give your rating & also your review…]]></string>
+    <string name="leave_a_review">Leave a Review</string>
+    <string name="lawson_chair">Lawson Chair</string>
+    <string name="blue_grey">Blue Grey</string>
+    <string name="track_order">Track Order</string>
+    <string name="parabolic_reflector">Parabolic Reflector</string>
+    <string name="brown">Brown</string>
+    <string name="mini_wooden_table">Mini Wooden Table</string>
+    <string name="modern_windgback">Modern Windgback</string>
+    <string name="black">Black</string>
+    <string name="leave_review">Leave Review</string>
+    <string name="wooden_chair">Wooden Chair</string>
+    <string name="mirrorred_reflector">Mirrorred Reflector</string>
+    <string name="your_review">Your review</string>
+    <string name="cancel">Cancel</string>
+    <string name="submit">Submit</string>
 </resources>

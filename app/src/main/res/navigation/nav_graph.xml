@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/nav_graph">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/ordersFragment">
 
+    <fragment
+        android:id="@+id/ordersFragment"
+        android:name="com.example.homeworkstbc.screen.OrdersFragment"
+        android:label="fragment_orders"
+        tools:layout="@layout/fragment_orders" />
+    <fragment
+        android:id="@+id/activeOrdersFragment"
+        android:name="com.example.homeworkstbc.order_status.ActiveOrdersFragment"
+        android:label="fragment_active_orders"
+        tools:layout="@layout/fragment_active_orders" />
+    <fragment
+        android:id="@+id/completedOrdersFragment"
+        android:name="com.example.homeworkstbc.order_status.CompletedOrdersFragment"
+        android:label="fragment_completed_orders"
+        tools:layout="@layout/fragment_completed_orders" />
 </navigation>

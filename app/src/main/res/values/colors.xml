@@ -2,4 +2,11 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="app_background">#13131D</color>
+    <color name="furniture_bg">#3C3C3C</color>
+    <color name="item_color">#202431</color>
+    <color name="qty_color">#A0A0A0</color>
+    <color name="blue_grey">#6B8E9D</color>
+    <color name="brown">#964B00 </color>
+    <color name="selected_item_bg">#1B1B1B</color>
 </resources>
