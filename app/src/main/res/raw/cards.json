@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "cardType": "visa",
+    "cardNumber": "4364 1345 8932 8378",
+    "holderName": "Donald Trump",
+    "validThru": "05/24"
+  },
+  {
+    "id": 2,
+    "cardType": "master_card",
+    "cardNumber": "5423 8392 7728 1287",
+    "holderName": "Ilia Tophuria",
+    "validThru": "03/23"
+  },
+  {
+    "id": 3,
+    "cardType": "visa",
+    "cardNumber": "4211 4324 1122 1111",
+    "holderName": "Jumber Lejava",
+    "validThru": "11/25"
+  }
+]

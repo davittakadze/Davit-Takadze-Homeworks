@@ -42,7 +42,8 @@ android {
 }
 
 dependencies {
-
+    implementation(libs.gson)
+    implementation(libs.androidx.viewpager2)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
