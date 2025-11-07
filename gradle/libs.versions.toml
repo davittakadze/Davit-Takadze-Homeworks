@@ -13,10 +13,11 @@ activity = "1.11.0"
 constraintlayout = "2.2.1"
 moshiKotlinCodegen = "1.15.2"
 navigation = "2.9.5"
-viewpager2 = "1.1.0"
+viewpager2Version = "1.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2Version" }
 coil = { module = "io.coil-kt:coil", version.ref = "coil" }
 coil-svg = { module = "io.coil-kt:coil-svg", version.ref = "coil" }
 converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "converterMoshi" }

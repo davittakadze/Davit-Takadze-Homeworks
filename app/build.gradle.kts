@@ -44,6 +44,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.viewpager2)
     kapt(libs.moshi.kotlin.codegen)
     implementation(libs.coil.svg)
     implementation(libs.coil)
