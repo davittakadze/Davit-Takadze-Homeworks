@@ -8,4 +8,6 @@
     <string name="email">Email</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
+    <string name="registration_is_successfull_id_token">Registration is successfull! ID: %1$d, Token: %2$s</string>
+    <string name="success_your_token">Success! your Token: %1$s</string>
 </resources>
