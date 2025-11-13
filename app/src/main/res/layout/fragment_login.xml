@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".screen.RegisterFragment">
+    tools:context=".presentation.screen.RegisterFragment">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvLogin"
@@ -29,7 +29,6 @@
         app:layout_constraintBottom_toTopOf="@+id/etUsername"
         android:src="@mipmap/login_image_foreground"/>
 
-
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/etUsername"
         android:layout_width="match_parent"
@@ -45,7 +44,6 @@
         android:textColor="@color/purple"
         android:drawablePadding="20dp"
         android:hint="@string/username"/>
-
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/passwordLayout"

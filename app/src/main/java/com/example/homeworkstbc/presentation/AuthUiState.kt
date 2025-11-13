@@ -1,4 +1,4 @@
-package com.example.homeworkstbc
+package com.example.homeworkstbc.presentation
 
 
 sealed class AuthUiState<out T> {

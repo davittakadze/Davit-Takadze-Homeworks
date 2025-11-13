@@ -1,25 +1,24 @@
-package com.example.homeworkstbc.network
+package com.example.homeworkstbc.data.auth
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class AuthRequest(
+data class AuthRequestDto(
     val email: String,
     val password: String
 )
 
 @Serializable
-data class LoginResponse(
+data class LoginResponseDto(
     val token: String
 )
 
 @Serializable
-data class RegisterResponse(
-    val id: Int,
+data class RegisterResponseDto(
     val token: String
 )
 
 @Serializable
-data class ErrorResponse(
+data class ErrorResponseDto(
     val error: String
 )

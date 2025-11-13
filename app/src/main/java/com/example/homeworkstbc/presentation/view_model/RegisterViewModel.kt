@@ -1,25 +1,26 @@
-package com.example.homeworkstbc.view_model
+package com.example.homeworkstbc.presentation.view_model
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.AuthUiState
-import com.example.homeworkstbc.network.AuthRequest
-import com.example.homeworkstbc.network.ErrorResponse
-import com.example.homeworkstbc.network.RegisterResponse
-import com.example.homeworkstbc.network.RetrofitInstance
+import com.example.homeworkstbc.presentation.AuthUiState
+import com.example.homeworkstbc.data.auth.AuthRequestDto
+import com.example.homeworkstbc.data.auth.ErrorResponseDto
+import com.example.homeworkstbc.data.auth.RegisterResponseDto
+import com.example.homeworkstbc.data.auth.RetrofitInstance
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import android.util.Patterns
+import com.example.homeworkstbc.data.TokenManager
 
-class RegisterViewModel : ViewModel() {
+class RegisterViewModel(private val tokenManager: TokenManager) : ViewModel() {
 
     private val apiService = RetrofitInstance.api
 
-    private val _registerState = MutableStateFlow<AuthUiState<RegisterResponse>>(AuthUiState.Idle)
-    val registerState: StateFlow<AuthUiState<RegisterResponse>> = _registerState
+    private val _registerState = MutableStateFlow<AuthUiState<RegisterResponseDto>>(AuthUiState.Idle)
+    val registerState: StateFlow<AuthUiState<RegisterResponseDto>> = _registerState
 
     fun registerUser(email: String, password: String) {
 
@@ -36,22 +37,22 @@ class RegisterViewModel : ViewModel() {
             return
         }
 
-
-
         _registerState.value = AuthUiState.Loading
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                val request = AuthRequest(email = email, password = password)
+                val request = AuthRequestDto(email = email, password = password)
 
                 val response = apiService.register(request)
 
                 if (response.isSuccessful) {
                     val registerResponse = response.body()!!
                     _registerState.value = AuthUiState.Success(registerResponse)
+
+                    tokenManager.saveToken(registerResponse.token)
                 } else {
                     val errorBody = response.errorBody()?.string() ?: ""
-                    val errorResponse = Json.decodeFromString<ErrorResponse>(errorBody)
+                    val errorResponse = Json.decodeFromString<ErrorResponseDto>(errorBody)
                     _registerState.value = AuthUiState.Error(errorResponse.error)
                 }
 

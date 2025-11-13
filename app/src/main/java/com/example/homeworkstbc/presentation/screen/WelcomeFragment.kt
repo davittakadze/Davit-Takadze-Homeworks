@@ -1,7 +1,7 @@
-package com.example.homeworkstbc.screen
+package com.example.homeworkstbc.presentation.screen
 
 import androidx.navigation.fragment.findNavController
-import com.example.homeworkstbc.common.BaseFragment
+import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.databinding.FragmentWelcomeBinding
 
 class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>(FragmentWelcomeBinding::inflate) {
