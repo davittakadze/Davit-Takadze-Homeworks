@@ -21,20 +21,19 @@ class LoginViewModel(private val tokenManager: TokenManager) : ViewModel() {
     private val _loginState = MutableStateFlow<AuthUiState<LoginResponseDto>>(AuthUiState.Idle)
     val loginState: StateFlow<AuthUiState<LoginResponseDto>> = _loginState
 
-    fun loginUser(email: String, password: String) : Boolean {
+    fun loginUser(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
             _loginState.value = AuthUiState.Error("Fill fields")
-            return false
+            return
         }
 
         val isValid = Patterns.EMAIL_ADDRESS.matcher(email).matches()
 
         if (!isValid) {
             _loginState.value = AuthUiState.Error("Enter correct Email")
-            return false
+            return
         }
 
-        var result = false
         _loginState.value = AuthUiState.Loading
 
         viewModelScope.launch(Dispatchers.IO) {
@@ -47,7 +46,6 @@ class LoginViewModel(private val tokenManager: TokenManager) : ViewModel() {
                     _loginState.value = AuthUiState.Success(loginResponse)
 
                     tokenManager.saveToken(loginResponse.token)
-                    result = true
                 } else {
                     val errorBody = response.errorBody()?.string() ?: ""
                     val errorResponse = Json.decodeFromString<ErrorResponseDto>(errorBody)
@@ -58,6 +56,5 @@ class LoginViewModel(private val tokenManager: TokenManager) : ViewModel() {
                 _loginState.value = AuthUiState.Error("Network error: ${e.message}")
             }
         }
-        return result
     }
 }
