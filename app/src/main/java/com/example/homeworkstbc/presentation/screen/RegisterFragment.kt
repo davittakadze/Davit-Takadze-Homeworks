@@ -9,7 +9,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.homeworkstbc.presentation.AuthUiState
-import com.example.homeworkstbc.R
 import com.example.homeworkstbc.data.TokenManager
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.databinding.FragmentRegisterBinding
