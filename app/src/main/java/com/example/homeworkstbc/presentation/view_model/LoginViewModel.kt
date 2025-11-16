@@ -1,59 +1,65 @@
 package com.example.homeworkstbc.presentation.view_model
 
+import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.presentation.AuthUiState
-import com.example.homeworkstbc.data.auth.AuthRequestDto
-import com.example.homeworkstbc.data.auth.ErrorResponseDto
-import com.example.homeworkstbc.data.auth.LoginResponseDto
+import com.example.homeworkstbc.data.TokenManager
 import com.example.homeworkstbc.data.auth.RetrofitInstance
-import kotlinx.coroutines.Dispatchers
+import com.example.homeworkstbc.data.auth.model.AuthRequestDto
+import com.example.homeworkstbc.data.auth.model.ErrorResponseDto
+import com.example.homeworkstbc.data.auth.model.LogInResponseDto
+import com.example.homeworkstbc.presentation.AuthUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
-import android.util.Patterns
-import com.example.homeworkstbc.data.TokenManager
-
+import okio.IOException
 
 class LoginViewModel(private val tokenManager: TokenManager) : ViewModel() {
-    private val apiService = RetrofitInstance.api
-    private val _loginState = MutableStateFlow<AuthUiState<LoginResponseDto>>(AuthUiState.Idle)
-    val loginState: StateFlow<AuthUiState<LoginResponseDto>> = _loginState
+    private val loginApiService = RetrofitInstance.loginApi
+    private val _logInState = MutableStateFlow<AuthUiState<LogInResponseDto>>(AuthUiState.Idle)
+    val logInState: StateFlow<AuthUiState<LogInResponseDto>> = _logInState
 
-    fun loginUser(email: String, password: String) {
-        if (email.isBlank() || password.isBlank()) {
-            _loginState.value = AuthUiState.Error("Fill fields")
+    fun logIn(email: String, password: String, checkBoxIsChecked: Boolean) {
+        if (email.isEmpty() || password.isEmpty()) {
+            _logInState.value = AuthUiState.Error("Fill all fields")
             return
         }
 
-        val isValid = Patterns.EMAIL_ADDRESS.matcher(email).matches()
+        val isValidEmail = Patterns.EMAIL_ADDRESS.matcher(email).matches()
 
-        if (!isValid) {
-            _loginState.value = AuthUiState.Error("Enter correct Email")
+        if (!isValidEmail) {
+            _logInState.value = AuthUiState.Error("Enter correct email")
             return
         }
 
-        _loginState.value = AuthUiState.Loading
+        _logInState.value = AuthUiState.Loading
 
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch {
             try {
                 val request = AuthRequestDto(email = email, password = password)
-                val response = apiService.login(request)
+                val response = loginApiService.logIn(request)
 
                 if (response.isSuccessful) {
                     val loginResponse = response.body()!!
-                    _loginState.value = AuthUiState.Success(loginResponse)
+                    _logInState.value = AuthUiState.Success(loginResponse)
 
-                    tokenManager.saveToken(loginResponse.token)
+                    if (checkBoxIsChecked) {
+                        tokenManager.saveToken(loginResponse.token)
+                        tokenManager.saveEmail(email)
+                    }
+
+
                 } else {
                     val errorBody = response.errorBody()?.string() ?: ""
-                    val errorResponse = Json.decodeFromString<ErrorResponseDto>(errorBody)
+                    val errorDto = Json.decodeFromString<ErrorResponseDto>(errorBody)
 
-                    _loginState.value = AuthUiState.Error(errorResponse.error)
+                    _logInState.value = AuthUiState.Error(errorDto.error)
                 }
+            } catch (e: IOException) {
+                _logInState.value = AuthUiState.Error("Network error. Please check connection")
             } catch (e: Exception) {
-                _loginState.value = AuthUiState.Error("Network error: ${e.message}")
+                _logInState.value = AuthUiState.Error("An unknown error occurred")
             }
         }
     }

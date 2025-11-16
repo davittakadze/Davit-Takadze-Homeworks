@@ -1,0 +1,49 @@
+package com.example.homeworkstbc.presentation.user
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import coil.load
+import com.example.homeworkstbc.data.auth.model.UserDto
+import com.example.homeworkstbc.databinding.ItemUserBinding
+
+class UserAdapter : ListAdapter<UserDto, UserAdapter.UserViewHolder>(
+    object : DiffUtil.ItemCallback<UserDto>() {
+        override fun areItemsTheSame(oldItem: UserDto, newItem: UserDto): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: UserDto, newItem: UserDto): Boolean {
+            return oldItem == newItem
+        }
+    }
+) {
+
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): UserViewHolder {
+        val binding = ItemUserBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+        return UserViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: UserViewHolder, position: Int) {
+        holder.bind()
+    }
+
+    inner class UserViewHolder(private val binding: ItemUserBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+
+        fun bind()  = with(binding){
+            val user = getItem(bindingAdapterPosition)
+            tvUserName.text = "${user.firstName} ${user.lastName}"
+            tvUserEmail.text = user.email
+
+            ivAvatar.load(user.avatar)
+        }
+    }
+}

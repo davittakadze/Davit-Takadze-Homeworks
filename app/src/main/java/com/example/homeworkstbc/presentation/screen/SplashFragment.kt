@@ -1,5 +1,6 @@
 package com.example.homeworkstbc.presentation.screen
 
+
 import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -13,6 +14,7 @@ import com.example.homeworkstbc.databinding.FragmentSplashBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.view_model.SplashViewModel
 import kotlinx.coroutines.launch
+
 
 class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding::inflate) {
     val viewModel: SplashViewModel by viewModels {
@@ -39,7 +41,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
                             findNavController().navigate(action)
                         }
                         false -> {
-                            val action = SplashFragmentDirections.actionSplashFragmentToWelcomeFragment()
+                            val action = SplashFragmentDirections.actionSplashFragmentToLoginFragment()
                             findNavController().navigate(action)
                         }
                         null -> binding.progressBar.visibility = View.VISIBLE
@@ -49,7 +51,5 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
         }
     }
 
-    override fun listeners() {
-
-    }
+    override fun listeners() {}
 }

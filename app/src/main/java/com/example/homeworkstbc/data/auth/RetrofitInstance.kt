@@ -1,5 +1,8 @@
 package com.example.homeworkstbc.data.auth
 
+import com.example.homeworkstbc.data.auth.ApiService.LoginApiService
+import com.example.homeworkstbc.data.auth.ApiService.RegisterApiService
+import com.example.homeworkstbc.data.auth.ApiService.UserApiService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -7,10 +10,9 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
+
 object RetrofitInstance {
-
-    private const val BASE_URL = "https://reqres.in/"
-
+    private val baseUrl = "https://reqres.in/api/"
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
     }
@@ -29,12 +31,23 @@ object RetrofitInstance {
         ignoreUnknownKeys = true
     }
 
-    val api: ApiService by lazy {
+    val retrofit: Retrofit by lazy {
         Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(baseUrl)
             .client(client)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
-            .create(ApiService::class.java)
+    }
+
+    val loginApi: LoginApiService by lazy {
+        retrofit.create(LoginApiService::class.java)
+    }
+
+    val registerApi: RegisterApiService by lazy {
+        retrofit.create(RegisterApiService::class.java)
+    }
+
+    val userApi: UserApiService by lazy {
+        retrofit.create(UserApiService::class.java)
     }
 }
