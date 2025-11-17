@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import com.example.homeworkstbc.data.TokenManager
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.databinding.FragmentAccountBinding
@@ -59,7 +58,6 @@ class AccountFragment : BaseFragment<FragmentAccountBinding>(FragmentAccountBind
                         }
                         is AuthUiState.Success -> {
                             progressBar.visibility = View.GONE
-                            // 3. ვაწვდით სიას ადაპტერს
                             userAdapter.submitList(state.data.data)
                         }
                         is AuthUiState.Error -> {
