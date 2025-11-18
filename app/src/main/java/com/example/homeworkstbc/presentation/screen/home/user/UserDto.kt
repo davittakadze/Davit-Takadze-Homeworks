@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.data.auth.model
+package com.example.homeworkstbc.presentation.screen.home.user
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

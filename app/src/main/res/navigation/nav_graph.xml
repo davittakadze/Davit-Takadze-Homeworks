@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.example.homeworkstbc.presentation.screen.LoginFragment"
+        android:name="com.example.homeworkstbc.presentation.screen.log_in.LoginFragment"
         android:label="fragment_login"
         tools:layout="@layout/fragment_login" >
         <action
@@ -19,7 +19,7 @@
     </fragment>
     <fragment
         android:id="@+id/registerFragment"
-        android:name="com.example.homeworkstbc.presentation.screen.RegisterFragment"
+        android:name="com.example.homeworkstbc.presentation.screen.sign_up.RegisterFragment"
         android:label="fragment_register"
         tools:layout="@layout/fragment_register" >
         <action
@@ -28,16 +28,23 @@
     </fragment>
     <fragment
         android:id="@+id/accountFragment"
-        android:name="com.example.homeworkstbc.presentation.screen.AccountFragment"
+        android:name="com.example.homeworkstbc.presentation.screen.profile.AccountFragment"
         android:label="fragment_account"
         tools:layout="@layout/fragment_account" >
         <action
             android:id="@+id/action_accountFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
+        <argument
+            android:name="email"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_accountFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/splashFragment"
-        android:name="com.example.homeworkstbc.presentation.screen.SplashFragment"
+        android:name="com.example.homeworkstbc.presentation.screen.splash.SplashFragment"
         android:label="fragment_splash"
         tools:layout="@layout/fragment_splash" >
         <action
@@ -50,4 +57,9 @@
             android:id="@+id/action_splashFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.homeworkstbc.presentation.screen.home.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" />
 </navigation>

@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.presentation.user
+package com.example.homeworkstbc.presentation.screen.home.user
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
-import com.example.homeworkstbc.data.auth.model.UserDto
+import com.example.homeworkstbc.R
 import com.example.homeworkstbc.databinding.ItemUserBinding
 
 class UserAdapter : ListAdapter<UserDto, UserAdapter.UserViewHolder>(
@@ -38,11 +38,15 @@ class UserAdapter : ListAdapter<UserDto, UserAdapter.UserViewHolder>(
     inner class UserViewHolder(private val binding: ItemUserBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind()  = with(binding){
+        fun bind() = with(binding) {
             val user = getItem(bindingAdapterPosition)
-            tvUserName.text = "${user.firstName} ${user.lastName}"
-            tvUserEmail.text = user.email
 
+            tvUserName.text =
+                root.context.getString(
+                    R.string.user_full_name,
+                    user.firstName, user.lastName
+                )
+            tvUserEmail.text = user.email
             ivAvatar.load(user.avatar)
         }
     }

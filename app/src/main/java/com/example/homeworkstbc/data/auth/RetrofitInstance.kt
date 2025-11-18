@@ -12,7 +12,7 @@ import retrofit2.Retrofit
 
 
 object RetrofitInstance {
-    private val baseUrl = "https://reqres.in/api/"
+    private const val BASE_URL = "https://reqres.in/api/"
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
     }
@@ -33,7 +33,7 @@ object RetrofitInstance {
 
     val retrofit: Retrofit by lazy {
         Retrofit.Builder()
-            .baseUrl(baseUrl)
+            .baseUrl(BASE_URL)
             .client(client)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
