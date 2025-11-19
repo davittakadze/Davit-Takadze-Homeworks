@@ -8,16 +8,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class HomeRepository(private val apiService: UserApiService) {
+class HomeRepository @Inject constructor(private val apiService: UserApiService) {
 
-    fun loadUsers(): Flow<Resource<UserListResponseDto>> = flow {
-        emit(Resource.Loader(isLoading = true))
-
+    fun loadUsers(): Flow<Resource<UserListResponseDto>>  {
         val result = safeApiCall {
             apiService.getUsers(page = 1)
         }
-        emit(result)
 
-    }.flowOn(Dispatchers.IO)
+        return result
+    }
 }

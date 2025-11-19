@@ -1,9 +1,10 @@
 package com.example.homeworkstbc.data.repository
 
-import com.example.homeworkstbc.data.TokenManager
+import com.example.homeworkstbc.data.data_store_module.TokenManager
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class AccountRepository(private val tokenManager: TokenManager) {
+class AccountRepository @Inject constructor(private val tokenManager: TokenManager) {
     fun getEmailFlow() : Flow<String?> {
         return tokenManager.getEmail()
     }

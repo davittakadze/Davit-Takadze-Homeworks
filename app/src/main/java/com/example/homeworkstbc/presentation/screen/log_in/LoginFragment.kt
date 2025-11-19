@@ -5,25 +5,17 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.example.homeworkstbc.data.TokenManager
-import com.example.homeworkstbc.data.auth.RetrofitInstance
+import com.example.homeworkstbc.data.data_store_module.TokenManager
 import com.example.homeworkstbc.databinding.FragmentLoginBinding
 import com.example.homeworkstbc.data.repository.LogInRepository
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow
 import com.example.homeworkstbc.presentation.extension.showSnackBar
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class LoginFragment : BaseFragment<FragmentLoginBinding>(FragmentLoginBinding::inflate) {
-    private val viewModel: LoginViewModel by viewModels {
-        object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                val repository =
-                    LogInRepository(RetrofitInstance.loginApi, TokenManager(requireContext()))
-                @Suppress("UNCHECKED_CAST")
-                return LoginViewModel(repository) as T
-            }
-        }
-    }
+    private val viewModel: LoginViewModel by viewModels()
 
     override fun bind() {
         observe()

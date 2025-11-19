@@ -3,6 +3,7 @@ package com.example.homeworkstbc.presentation.screen.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.homeworkstbc.data.repository.AccountRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -10,8 +11,10 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AccountViewModel(private val repository: AccountRepository) : ViewModel() {
+@HiltViewModel
+class AccountViewModel @Inject constructor(private val repository: AccountRepository) : ViewModel() {
 
     private val _sideEffect = MutableSharedFlow<AccountSideEffect>()
     val sideEffect: SharedFlow<AccountSideEffect> = _sideEffect.asSharedFlow()

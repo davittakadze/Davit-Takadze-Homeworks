@@ -2,7 +2,8 @@ package com.example.homeworkstbc.presentation.screen.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.data.TokenManager
+import com.example.homeworkstbc.data.data_store_module.TokenManager
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -12,8 +13,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class SplashViewModel(val tokenManager: TokenManager) : ViewModel() {
+@HiltViewModel
+class SplashViewModel @Inject constructor(val tokenManager: TokenManager) : ViewModel() {
     private var splashJob: Job? = null
 
     private val _sideEffect = MutableSharedFlow<SplashSideEffect>()

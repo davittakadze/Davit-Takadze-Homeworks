@@ -1,26 +1,19 @@
 package com.example.homeworkstbc.presentation.screen.splash
 
-import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.example.homeworkstbc.data.TokenManager
+import com.example.homeworkstbc.data.data_store_module.TokenManager
 import com.example.homeworkstbc.databinding.FragmentSplashBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding::inflate) {
-    val viewModel: SplashViewModel by viewModels {
-        object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                val tokenManager = TokenManager(requireContext())
-                @Suppress("UNCHECKED_CAST")
-                return SplashViewModel(tokenManager) as T
-            }
-        }
-    }
+    val viewModel: SplashViewModel by viewModels()
 
     override fun bind() {
         observe()

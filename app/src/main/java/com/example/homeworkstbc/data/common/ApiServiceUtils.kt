@@ -1,30 +1,31 @@
 package com.example.homeworkstbc.data.common
 
+import kotlinx.coroutines.flow.flow
 import okio.IOException
 import retrofit2.HttpException
 import retrofit2.Response
 
-suspend fun <T> safeApiCall(
-    call: suspend () -> Response<T>
-): Resource<T> {
+
+fun <T> safeApiCall(call: suspend () -> Response<T>) = flow {
+    emit(Resource.Loader(isLoading = true))
     try {
         val response = call()
         if (response.isSuccessful) {
             val body = response.body()
-            return if (body != null) {
-                Resource.Success(body)
-            } else {
-                Resource.Error("Empty response body")
+            body?.let {
+                emit(Resource.Success(body))
             }
         } else {
             val error = response.errorBody()?.string() ?: "Unknown error"
-            return Resource.Error(error)
+            emit(Resource.Error(error))
         }
     } catch (e: IOException) {
-        return Resource.Error("Network error: ${e.message.orEmpty()}")
+        emit(Resource.Error("Network error: ${e.message.orEmpty()}"))
     } catch (e: HttpException) {
-        return Resource.Error("HTTP error: ${e.message.orEmpty()}")
+        emit(Resource.Error("HTTP error: ${e.message.orEmpty()}"))
+    } catch (e: IllegalStateException) {
+        emit(Resource.Error(message = e.message.orEmpty()))
     } catch (e: Exception) {
-        return Resource.Error("An unexpected error occurred: ${e.message.orEmpty()}")
+        emit(Resource.Error("An unexpected error occurred: ${e.message.orEmpty()}"))
     }
 }

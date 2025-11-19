@@ -6,26 +6,16 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.example.homeworkstbc.data.auth.RetrofitInstance
 import com.example.homeworkstbc.data.repository.RegisterRepository
 import com.example.homeworkstbc.databinding.FragmentRegisterBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow
 import com.example.homeworkstbc.presentation.extension.showSnackBar
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterBinding::inflate) {
-    private val viewModel: RegisterViewModel by viewModels {
-        object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                val apiService = RetrofitInstance.registerApi
-                val repository = RegisterRepository(registerApi = apiService)
-
-                @Suppress("UNCHECKED_CAST")
-                return RegisterViewModel(repository) as T
-            }
-        }
-    }
-
+    private val viewModel: RegisterViewModel by viewModels()
     override fun bind() {
         observe()
     }

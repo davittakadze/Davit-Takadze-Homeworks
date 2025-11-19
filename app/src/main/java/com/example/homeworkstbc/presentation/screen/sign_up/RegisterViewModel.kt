@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.homeworkstbc.data.auth.model.AuthRequestDto
 import com.example.homeworkstbc.data.common.Resource
 import com.example.homeworkstbc.data.repository.RegisterRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -13,8 +14,10 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class RegisterViewModel(private val repository: RegisterRepository) : ViewModel() {
+@HiltViewModel
+class RegisterViewModel @Inject constructor(private val repository: RegisterRepository) : ViewModel() {
 
     private val _sideEffect = MutableSharedFlow<RegisterSideEffect>()
     val sideEffect: SharedFlow<RegisterSideEffect> = _sideEffect.asSharedFlow()

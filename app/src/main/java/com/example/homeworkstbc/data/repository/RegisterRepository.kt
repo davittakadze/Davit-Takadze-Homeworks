@@ -9,16 +9,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class RegisterRepository(private val registerApi: RegisterApiService) {
-
-    fun registerUser(request: AuthRequestDto): Flow<Resource<RegisterResponseDto>> = flow {
-        emit(Resource.Loader(isLoading = true))
-
+class RegisterRepository @Inject constructor(private val registerApi: RegisterApiService) {
+    fun registerUser(request: AuthRequestDto): Flow<Resource<RegisterResponseDto>> {
         val result = safeApiCall {
             registerApi.register(request)
         }
-        emit(result)
-
-    }.flowOn(Dispatchers.IO)
+        return result
+    }
 }
