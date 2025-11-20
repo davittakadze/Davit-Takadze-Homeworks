@@ -13,6 +13,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -28,6 +29,7 @@ object AppModule {
 
 
     @Provides
+    @Singleton
     fun provideOkhttpClient(loggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
@@ -45,6 +47,7 @@ object AppModule {
     }
 
     @Provides
+    @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient) : Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
@@ -54,16 +57,19 @@ object AppModule {
     }
 
     @Provides
+    @Singleton
     fun provideLoginService(retrofit: Retrofit): LoginApiService {
         return retrofit.create(LoginApiService::class.java)
     }
 
     @Provides
+    @Singleton
     fun provideRegisterService(retrofit: Retrofit): RegisterApiService {
         return retrofit.create(RegisterApiService::class.java)
     }
 
     @Provides
+    @Singleton
     fun provideUserService(retrofit: Retrofit): UserApiService {
         return retrofit.create(UserApiService::class.java)
     }

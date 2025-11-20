@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore("user_prefs")
 
-class TokenManager @Inject constructor(@ApplicationContext private val context: Context) {
+class SessionManager @Inject constructor(@param:ApplicationContext private val context: Context) {
     companion object {
         private val KEY_TOKEN = stringPreferencesKey("auth_token")
         private val KEY_EMAIL = stringPreferencesKey("user_email")

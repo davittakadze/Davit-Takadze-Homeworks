@@ -2,10 +2,7 @@ package com.example.homeworkstbc.presentation.screen.splash
 
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.example.homeworkstbc.data.data_store_module.TokenManager
 import com.example.homeworkstbc.databinding.FragmentSplashBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow

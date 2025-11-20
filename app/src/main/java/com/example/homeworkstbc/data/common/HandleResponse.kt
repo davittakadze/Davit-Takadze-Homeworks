@@ -4,8 +4,9 @@ import kotlinx.coroutines.flow.flow
 import okio.IOException
 import retrofit2.HttpException
 import retrofit2.Response
+import javax.inject.Inject
 
-class HandleResponse {
+class HandleResponse @Inject constructor() {
     fun <T> safeApiCall(call: suspend () -> Response<T>) = flow {
         emit(Resource.Loader(isLoading = true))
         try {

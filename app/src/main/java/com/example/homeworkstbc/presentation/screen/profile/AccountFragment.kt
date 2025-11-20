@@ -1,17 +1,12 @@
 package com.example.homeworkstbc.presentation.screen.profile
 
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.example.homeworkstbc.data.data_store_module.TokenManager
 import com.example.homeworkstbc.databinding.FragmentAccountBinding
-import com.example.homeworkstbc.data.repository.AccountRepository
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow
 import dagger.hilt.android.AndroidEntryPoint
-
 @AndroidEntryPoint
 class AccountFragment : BaseFragment<FragmentAccountBinding>(FragmentAccountBinding::inflate) {
     private val viewModel: AccountViewModel by viewModels()
