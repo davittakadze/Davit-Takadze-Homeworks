@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.common
+package com.example.homeworkstbc.presentation.common
 
 import android.os.Bundle
 import android.view.LayoutInflater
