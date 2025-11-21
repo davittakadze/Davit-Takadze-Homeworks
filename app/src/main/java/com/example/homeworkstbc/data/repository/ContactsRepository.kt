@@ -1,6 +1,6 @@
 package com.example.homeworkstbc.data.repository
 
-import com.example.homeworkstbc.data.ChatItem
+import com.example.homeworkstbc.presentation.screen.contacts.chat.ChatItem
 import com.example.homeworkstbc.data.auth.ChatApiService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -18,7 +18,7 @@ class ContactsRepository @Inject constructor(
                     emit(list)
                 }
             } else {
-                throw Exception("network error: ${response.code()}")
+                emit()
             }
         } catch (e: Exception) {
         }

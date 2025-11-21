@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.data
+package com.example.homeworkstbc.presentation.screen.contacts.chat
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

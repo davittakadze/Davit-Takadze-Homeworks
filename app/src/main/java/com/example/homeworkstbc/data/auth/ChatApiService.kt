@@ -1,6 +1,6 @@
 package com.example.homeworkstbc.data.auth
 
-import com.example.homeworkstbc.data.ChatItem
+import com.example.homeworkstbc.presentation.screen.contacts.chat.ChatItem
 import retrofit2.Response
 import retrofit2.http.GET
 

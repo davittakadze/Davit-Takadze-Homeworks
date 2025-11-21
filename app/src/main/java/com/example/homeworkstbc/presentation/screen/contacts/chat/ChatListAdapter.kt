@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.presentation.screen.contacts
+package com.example.homeworkstbc.presentation.screen.contacts.chat
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.homeworkstbc.R
-import com.example.homeworkstbc.data.ChatItem
 import com.example.homeworkstbc.databinding.ChatItemBinding
 
 class ChatListAdapter() : ListAdapter<ChatItem, ChatListAdapter.ChatViewHolder>(
