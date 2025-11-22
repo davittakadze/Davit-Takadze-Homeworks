@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#192328"
     android:paddingHorizontal="16dp"
     android:paddingVertical="12dp">
 
@@ -57,34 +56,40 @@
         app:layout_constraintBaseline_toBaselineOf="@+id/tv_owner"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/iv_attachment_icon"
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:src="@drawable/file_ic"
-        android:visibility="gone"
+    <androidx.cardview.widget.CardView
+        android:id="@+id/attachment_bg"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="12dp"
         app:layout_constraintBottom_toBottomOf="@+id/tv_last_message"
         app:layout_constraintStart_toStartOf="@+id/tv_owner"
-        app:layout_constraintTop_toTopOf="@+id/tv_last_message"
-        tools:ignore="ContentDescription"
-        />
+        app:layout_constraintTop_toTopOf="@+id/tv_last_message">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iv_attachment_icon"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="center"
+            android:src="@drawable/file_ic"
+            tools:ignore="ContentDescription" />
+
+    </androidx.cardview.widget.CardView>
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tv_last_message"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:layout_marginEnd="16dp"
-        android:ellipsize="end"
+        android:layout_marginEnd="20dp"
         android:maxLines="1"
         android:text="Great. I will have a look"
         android:textColor="@color/hint_color"
         android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="@+id/cv_avatar"
         app:layout_constraintEnd_toStartOf="@+id/tv_unread"
-        app:layout_constraintTop_toBottomOf="@+id/tv_owner"
-        app:layout_constraintStart_toEndOf="@+id/iv_attachment_icon"
-        />
+        app:layout_constraintStart_toEndOf="@+id/attachment_bg"
+        app:layout_constraintTop_toBottomOf="@+id/tv_owner" />
 
 
     <androidx.appcompat.widget.AppCompatTextView
@@ -106,11 +111,20 @@
         android:id="@+id/iv_typing_indicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/typing_ic"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="6dp"
+        android:src="@drawable/typing_ic"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/tv_last_message"
         app:layout_constraintEnd_toEndOf="parent"
-
         />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="#B8C2C0"
+        android:layout_marginTop="10dp"
+        app:layout_constraintStart_toStartOf="@id/tv_owner"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_last_message"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

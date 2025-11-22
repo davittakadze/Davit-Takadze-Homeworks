@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ChatItem(
     val id: Int,
-    val image: String,
+    val image: String?,
     val owner: String,
     @SerialName("last_message")
     val lastMessage: String,
