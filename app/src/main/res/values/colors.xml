@@ -7,4 +7,6 @@
     <color name="hint_color">#96A7AF</color>
     <color name="navigation_color">#30444E</color>
     <color name="transparent">#00000000</color>
+    <color name="green_active">#4CAF50</color>
+    <color name="inactive_color">#7F8C95</color>
 </resources>
