@@ -16,12 +16,14 @@ class ContactsFragment : BaseFragment<FragmentContactsBinding>(FragmentContactsB
 
     override fun bind() {
         viewModel.onEvent(ContactEvent.FetchChatList)
+        setUpAdapter()
+        observe()
+    }
 
+    private fun setUpAdapter() {
         adapter = ChatListAdapter()
         binding.rvChats.adapter = adapter
         binding.rvChats.layoutManager = LinearLayoutManager(requireContext())
-        observe()
-
     }
 
     private fun observe() = with(binding){

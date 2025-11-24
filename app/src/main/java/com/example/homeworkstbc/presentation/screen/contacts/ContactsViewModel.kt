@@ -42,8 +42,6 @@ class ContactsViewModel @Inject constructor(
                     _sideEffect.emit(ContactsSideEffect.FilterList(filteredList))
                 }
             }
-
-
         }
     }
 
