@@ -2,14 +2,14 @@ package com.example.homeworkstbc.presentation.screen.home.user
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.databinding.ItemUserBinding
 
-class UserAdapter : ListAdapter<UserDto, UserAdapter.UserViewHolder>(
+class UserAdapter : PagingDataAdapter<UserDto, UserAdapter.UserViewHolder>(
     object : DiffUtil.ItemCallback<UserDto>() {
         override fun areItemsTheSame(oldItem: UserDto, newItem: UserDto): Boolean {
             return oldItem.id == newItem.id
@@ -40,6 +40,12 @@ class UserAdapter : ListAdapter<UserDto, UserAdapter.UserViewHolder>(
 
         fun bind() = with(binding) {
             val user = getItem(bindingAdapterPosition)
+
+            if (user == null) {
+                tvUserName.text = root.context.getString(R.string.loading)
+                tvUserEmail.text = ""
+                return@with
+            }
 
             tvUserName.text =
                 root.context.getString(

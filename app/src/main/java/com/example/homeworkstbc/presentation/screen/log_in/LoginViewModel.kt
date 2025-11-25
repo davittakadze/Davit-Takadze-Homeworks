@@ -3,7 +3,7 @@ package com.example.homeworkstbc.presentation.screen.log_in
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.data.auth.model.AuthRequestDto
+import com.example.homeworkstbc.data.auth.dto.AuthRequestDto
 import com.example.homeworkstbc.data.common.Resource
 import com.example.homeworkstbc.data.repository.LogInRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,6 +34,13 @@ class LoginViewModel @Inject constructor(private val repository: LogInRepository
         if (email.isEmpty() || password.isEmpty()) {
             viewModelScope.launch {
                 _sideEffect.emit(LoginSideEffect.ShowError("Fill all fields"))
+            }
+            return
+        }
+
+        if (password.length < 6) {
+            viewModelScope.launch {
+                _sideEffect.emit(LoginSideEffect.ShowError("Password should contain at least 6 characters"))
             }
             return
         }

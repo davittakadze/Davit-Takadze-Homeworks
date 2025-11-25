@@ -3,49 +3,57 @@ package com.example.homeworkstbc.presentation.screen.home
 
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import com.example.homeworkstbc.data.repository.HomeRepository
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import androidx.paging.LoadState
 import com.example.homeworkstbc.databinding.FragmentHomeBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
-import com.example.homeworkstbc.presentation.extension.collectFlow
 import com.example.homeworkstbc.presentation.extension.showSnackBar
 import com.example.homeworkstbc.presentation.screen.home.user.UserAdapter
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
-    private lateinit var userAdapter: UserAdapter
     private val viewModel: HomeViewModel by viewModels()
+    private val userAdapter: UserAdapter by lazy { UserAdapter() }
 
     override fun bind() {
         setUpAdapter()
-        viewModel.onEvent(HomeEvent.LoadUsers)
-        observe()
     }
 
     override fun listeners() {
+        navigateBack()
+    }
+
+    private fun navigateBack() {
+        binding.btnBack.setOnClickListener {
+            val action = HomeFragmentDirections.actionHomeFragmentToAccountFragment(null)
+            findNavController().navigate(action)
+        }
     }
 
     private fun setUpAdapter() {
-        userAdapter = UserAdapter()
         binding.rvUsers.adapter = userAdapter
-    }
 
-    private fun observe() = with(binding) {
-        collectFlow(viewModel.state) { state ->
-
-            progressBar.isVisible = state.loader
-
-            state.data?.let {
-                userAdapter.submitList(state.data)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.usersPagingFlow.collectLatest { pagingData ->
+                userAdapter.submitData(pagingData)
             }
         }
-        collectFlow(viewModel.sideEffect) { emit ->
-            when(emit) {
-                is HomeSideEffect.ShowError -> root.showSnackBar(emit.message)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            userAdapter.loadStateFlow.collectLatest { loadStates ->
+                val isLoading = loadStates.refresh is LoadState.Loading
+
+                binding.progressBar.isVisible = isLoading
+
+                val errorState = loadStates.source.refresh as? LoadState.Error
+                errorState?.let {
+                    binding.root.showSnackBar(it.error.localizedMessage ?: "Unknown Error")
+                }
             }
         }
     }
-
 }

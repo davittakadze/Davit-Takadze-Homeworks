@@ -3,9 +3,10 @@ package com.example.homeworkstbc.presentation.screen.sign_up
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.data.auth.model.AuthRequestDto
+import com.example.homeworkstbc.data.auth.dto.AuthRequestDto
 import com.example.homeworkstbc.data.common.Resource
 import com.example.homeworkstbc.data.repository.RegisterRepository
+import com.example.homeworkstbc.presentation.screen.log_in.LoginSideEffect
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,6 +44,13 @@ class RegisterViewModel @Inject constructor(private val repository: RegisterRepo
         if (password != repeatPassword) {
             viewModelScope.launch {
                 _sideEffect.emit(RegisterSideEffect.ShowError("Repeated password is not same"))
+            }
+            return
+        }
+
+        if (password.length < 6) {
+            viewModelScope.launch {
+                _sideEffect.emit(RegisterSideEffect.ShowError("Password should contain at least 6 characters"))
             }
             return
         }

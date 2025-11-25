@@ -68,4 +68,8 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+
+    // paging
+    val paging_version = "3.3.6"
+    implementation("androidx.paging:paging-runtime:$paging_version")
 }

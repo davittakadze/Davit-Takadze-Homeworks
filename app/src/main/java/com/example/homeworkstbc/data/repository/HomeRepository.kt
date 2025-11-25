@@ -1,22 +1,26 @@
 package com.example.homeworkstbc.data.repository
 
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import com.example.homeworkstbc.data.auth.ApiService.UserApiService
-import com.example.homeworkstbc.data.auth.model.UserListResponseDto
-import com.example.homeworkstbc.data.common.HandleResponse
-import com.example.homeworkstbc.data.common.Resource
+import com.example.homeworkstbc.data.auth.UserPagingSource
+import com.example.homeworkstbc.presentation.screen.home.user.UserDto
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 class HomeRepository @Inject constructor(
-    private val apiService: UserApiService,
-    private val handleRepository: HandleResponse
+    private val apiService: UserApiService
 ) {
-
-    fun loadUsers(): Flow<Resource<UserListResponseDto>> {
-        val result = handleRepository.safeApiCall {
-            apiService.getUsers(page = 1)
-        }
-
-        return result
+    fun getUsersPagingStream(): Flow<PagingData<UserDto>> {
+        return Pager(
+            config = PagingConfig(
+                pageSize = 6,
+                enablePlaceholders = false
+            ),
+            pagingSourceFactory = {
+                UserPagingSource(apiService)
+            }
+        ).flow
     }
 }

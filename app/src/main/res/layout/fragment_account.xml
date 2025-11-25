@@ -53,7 +53,7 @@
         android:layout_marginBottom="100dp"
         android:text="@string/log_out"
         android:textAllCaps="false"
-        android:background="@drawable/button_purple_bg"
+        android:background="@drawable/log_out_btn_shape"
         android:textColor="@color/white"
         android:paddingHorizontal="70dp"
         android:textSize="20sp"/>

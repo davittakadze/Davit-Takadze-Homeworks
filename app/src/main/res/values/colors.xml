@@ -8,4 +8,5 @@
     <color name="light_purple">#D2B6F8</color>
     <color name="transparent">#00000000</color>
     <color name="hint_color">#BE99E9</color>
+    <color name="red">#E40000</color>
 </resources>

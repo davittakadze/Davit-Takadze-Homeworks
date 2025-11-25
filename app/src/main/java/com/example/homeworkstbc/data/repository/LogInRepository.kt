@@ -1,8 +1,8 @@
 package com.example.homeworkstbc.data.repository
 
 import com.example.homeworkstbc.data.auth.ApiService.LoginApiService
-import com.example.homeworkstbc.data.auth.model.AuthRequestDto
-import com.example.homeworkstbc.data.auth.model.LogInResponseDto
+import com.example.homeworkstbc.data.auth.dto.AuthRequestDto
+import com.example.homeworkstbc.data.auth.dto.LogInResponseDto
 import com.example.homeworkstbc.data.common.HandleResponse
 import com.example.homeworkstbc.data.common.Resource
 import com.example.homeworkstbc.data.data_store_module.SessionManager

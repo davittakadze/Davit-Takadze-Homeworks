@@ -1,8 +1,8 @@
 package com.example.homeworkstbc.data.repository
 
 import com.example.homeworkstbc.data.auth.ApiService.RegisterApiService
-import com.example.homeworkstbc.data.auth.model.AuthRequestDto
-import com.example.homeworkstbc.data.auth.model.RegisterResponseDto
+import com.example.homeworkstbc.data.auth.dto.AuthRequestDto
+import com.example.homeworkstbc.data.auth.dto.RegisterResponseDto
 import com.example.homeworkstbc.data.common.HandleResponse
 import com.example.homeworkstbc.data.common.Resource
 import kotlinx.coroutines.flow.Flow

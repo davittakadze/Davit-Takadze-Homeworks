@@ -1,6 +1,6 @@
 package com.example.homeworkstbc.data.auth.ApiService
 
-import com.example.homeworkstbc.data.auth.model.UserListResponseDto
+import com.example.homeworkstbc.data.auth.dto.UserListResponseDto
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
@@ -11,3 +11,4 @@ interface UserApiService {
         @Query("page") page: Int
     ): Response<UserListResponseDto>
 }
+
