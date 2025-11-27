@@ -1,6 +1,7 @@
 [versions]
 agp = "8.11.2"
 coil = "2.7.0"
+datastore = "1.2.0"
 datastorePreferences = "1.1.7"
 hiltAndroidCompiler = "2.57.2"
 kotlin = "2.2.21"
@@ -16,12 +17,16 @@ activity = "1.11.0"
 constraintlayout = "2.2.1"
 navigation = "2.9.6"
 navigationSafeArgsGradlePlugin = "2.9.5"
+protobufKotlinLite = "4.33.1"
 retrofit2KotlinxSerializationConverter = "1.0.0"
 viewpager2Version = "1.1.0"
 ksp = "2.1.21-2.0.2"
+firebaseFirestoreKtx = "26.0.2"
+cronetEmbedded = "141.7340.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 androidx-navigation-safe-args-gradle-plugin = { module = "androidx.navigation:navigation-safe-args-gradle-plugin", version.ref = "navigationSafeArgsGradlePlugin" }
 androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2Version" }
@@ -40,7 +45,10 @@ androidx-activity = { group = "androidx.activity", name = "activity", version.re
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 androidx-navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigation" }
 androidx-navigation-ui-ktx = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "navigation" }
+protobuf-kotlin-lite = { module = "com.google.protobuf:protobuf-kotlin-lite", version.ref = "protobufKotlinLite" }
 retrofit2-kotlinx-serialization-converter = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version.ref = "retrofit2KotlinxSerializationConverter" }
+firebase-firestore-ktx = { group = "com.google.firebase", name = "firebase-firestore-ktx", version.ref = "firebaseFirestoreKtx" }
+cronet-embedded = { group = "org.chromium.net", name = "cronet-embedded", version.ref = "cronetEmbedded" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

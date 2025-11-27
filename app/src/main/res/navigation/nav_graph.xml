@@ -3,11 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/contactsFragment">
-
+    app:startDestination="@id/registerFragment">
     <fragment
-        android:id="@+id/contactsFragment"
-        android:name="com.example.homeworkstbc.presentation.screen.contacts.ContactsFragment"
-        android:label="fragment_contacts"
-        tools:layout="@layout/fragment_contacts" />
+        android:id="@+id/registerFragment"
+        android:name="com.example.homeworkstbc.presentation.screen.register.RegisterFragment"
+        android:label="fragment_register"
+        tools:layout="@layout/fragment_register" />
 </navigation>
