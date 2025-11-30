@@ -1,6 +1,9 @@
 package com.example.homeworkstbc.data.common
 
+import com.example.homeworkstbc.data.auth.model.ErrorResponseDto
+import com.example.homeworkstbc.domain.Resource
 import kotlinx.coroutines.flow.flow
+import kotlinx.serialization.json.Json
 import okio.IOException
 import retrofit2.HttpException
 import retrofit2.Response
@@ -17,8 +20,9 @@ class HandleResponse @Inject constructor() {
                     emit(Resource.Success(body))
                 }
             } else {
-                val error = response.errorBody()?.string() ?: "Unknown error"
-                emit(Resource.Error(error))
+                val error = response.errorBody()?.string()!!
+                val cleanError = Json.decodeFromString<ErrorResponseDto>(error).error
+                emit(Resource.Error(cleanError))
             }
         } catch (e: IOException) {
             emit(Resource.Error("Network error: ${e.message.orEmpty()}"))

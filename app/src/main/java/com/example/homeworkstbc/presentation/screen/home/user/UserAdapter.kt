@@ -9,13 +9,13 @@ import coil.load
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.databinding.ItemUserBinding
 
-class UserAdapter : PagingDataAdapter<UserDto, UserAdapter.UserViewHolder>(
-    object : DiffUtil.ItemCallback<UserDto>() {
-        override fun areItemsTheSame(oldItem: UserDto, newItem: UserDto): Boolean {
+class UserAdapter : PagingDataAdapter<UserModel, UserAdapter.UserViewHolder>(
+    object : DiffUtil.ItemCallback<UserModel>() {
+        override fun areItemsTheSame(oldItem: UserModel, newItem: UserModel): Boolean {
             return oldItem.id == newItem.id
         }
 
-        override fun areContentsTheSame(oldItem: UserDto, newItem: UserDto): Boolean {
+        override fun areContentsTheSame(oldItem: UserModel, newItem: UserModel): Boolean {
             return oldItem == newItem
         }
     }

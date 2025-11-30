@@ -2,7 +2,8 @@ package com.example.homeworkstbc.presentation.screen.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.data.repository.AccountRepository
+import com.example.homeworkstbc.domain.use_case.GetUserEmailUseCase
+import com.example.homeworkstbc.domain.use_case.LogoutUserUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class AccountViewModel @Inject constructor(private val repository: AccountRepository) : ViewModel() {
+class AccountViewModel @Inject constructor(private val getUserEmailUseCase: GetUserEmailUseCase, private val logoutUserUseCase: LogoutUserUseCase) : ViewModel() {
 
     private val _sideEffect = MutableSharedFlow<AccountSideEffect>()
     val sideEffect: SharedFlow<AccountSideEffect> = _sideEffect.asSharedFlow()
@@ -31,7 +32,7 @@ class AccountViewModel @Inject constructor(private val repository: AccountReposi
 
     private fun loadEmail() {
         viewModelScope.launch {
-            repository.getEmailFlow().collect { email ->
+            getUserEmailUseCase.invoke().collect { email ->
                 if (!email.isNullOrBlank()) {
                     _state.update { it.copy(token = email) }
                 } else {
@@ -43,7 +44,7 @@ class AccountViewModel @Inject constructor(private val repository: AccountReposi
 
     private fun logOut() {
         viewModelScope.launch {
-            repository.clearSession()
+            logoutUserUseCase.invoke()
             _sideEffect.emit(AccountSideEffect.NavigateToLogin)
         }
     }

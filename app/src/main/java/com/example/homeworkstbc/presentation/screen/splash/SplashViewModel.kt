@@ -2,8 +2,7 @@ package com.example.homeworkstbc.presentation.screen.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.data.data_store_module.SessionManager
-import com.example.homeworkstbc.data.repository.SplashRepository
+import com.example.homeworkstbc.domain.use_case.CheckAuthStatusUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -11,13 +10,12 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SplashViewModel @Inject constructor(private val splashRepository: SplashRepository) : ViewModel() {
+class SplashViewModel @Inject constructor(private val checkAuthStatusUseCase: CheckAuthStatusUseCase) : ViewModel() {
     private var splashJob: Job? = null
 
     private val _sideEffect = MutableSharedFlow<SplashSideEffect>()
@@ -38,7 +36,7 @@ class SplashViewModel @Inject constructor(private val splashRepository: SplashRe
             _state.update { it.copy(loader = true) }
             delay(DELAY_SEC)
 
-            val isAuthorized = splashRepository.isUserAuthorized()
+            val isAuthorized = checkAuthStatusUseCase.invoke()
 
             if (isAuthorized) {
                 _sideEffect.emit(SplashSideEffect.NavigateToAcc)

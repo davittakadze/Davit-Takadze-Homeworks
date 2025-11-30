@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.data.auth.dto
+package com.example.homeworkstbc.data.auth.model
 
 import kotlinx.serialization.Serializable
 

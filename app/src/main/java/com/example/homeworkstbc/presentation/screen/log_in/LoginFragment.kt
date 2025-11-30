@@ -55,7 +55,7 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(FragmentLoginBinding::i
         collectFlow(viewModel.sideEffect) { effect ->
             when (effect) {
                 is LoginSideEffect.ShowError -> {
-                    root.showSnackBar(effect.message)
+                    root.showSnackBar(getString(effect.message))
                 }
 
                 is LoginSideEffect.NavigateToAcc -> {
@@ -63,6 +63,8 @@ class LoginFragment : BaseFragment<FragmentLoginBinding>(FragmentLoginBinding::i
                     val action = LoginFragmentDirections.actionLoginFragmentToAccountFragment(email)
                     findNavController().navigate(action)
                 }
+
+                is LoginSideEffect.ShowResourceError -> root.showSnackBar(effect.message)
             }
         }
     }

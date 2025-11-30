@@ -6,6 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
+import com.example.homeworkstbc.R
 import com.example.homeworkstbc.databinding.FragmentHomeBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.showSnackBar
@@ -51,7 +52,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
                 val errorState = loadStates.source.refresh as? LoadState.Error
                 errorState?.let {
-                    binding.root.showSnackBar(it.error.localizedMessage ?: "Unknown Error")
+                    binding.root.showSnackBar(
+                        it.error.localizedMessage ?: getString(R.string.unknown_error)
+                    )
                 }
             }
         }

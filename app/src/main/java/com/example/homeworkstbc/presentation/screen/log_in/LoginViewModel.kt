@@ -3,9 +3,10 @@ package com.example.homeworkstbc.presentation.screen.log_in
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.data.auth.dto.AuthRequestDto
-import com.example.homeworkstbc.data.common.Resource
-import com.example.homeworkstbc.data.repository.LogInRepository
+import com.example.homeworkstbc.domain.Resource
+import com.example.homeworkstbc.domain.use_case.LoginUserUseCase
+import com.example.homeworkstbc.domain.use_case.SaveSessionUseCase
+import com.example.homeworkstbc.presentation.common.GetStringIds
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +18,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LoginViewModel @Inject constructor(private val repository: LogInRepository) : ViewModel() {
+class LoginViewModel @Inject constructor(private val loginUserUseCase: LoginUserUseCase, private val saveSessionUseCase: SaveSessionUseCase) : ViewModel() {
     private val _sideEffect = MutableSharedFlow<LoginSideEffect>()
     val sideEffect: SharedFlow<LoginSideEffect> = _sideEffect.asSharedFlow()
 
@@ -33,14 +34,14 @@ class LoginViewModel @Inject constructor(private val repository: LogInRepository
     private fun logIn(email: String, password: String, checkBoxIsChecked: Boolean) {
         if (email.isEmpty() || password.isEmpty()) {
             viewModelScope.launch {
-                _sideEffect.emit(LoginSideEffect.ShowError("Fill all fields"))
+                _sideEffect.emit(LoginSideEffect.ShowError(GetStringIds.fillFields))
             }
             return
         }
 
         if (password.length < 6) {
             viewModelScope.launch {
-                _sideEffect.emit(LoginSideEffect.ShowError("Password should contain at least 6 characters"))
+                _sideEffect.emit(LoginSideEffect.ShowError(GetStringIds.passwordCharacters))
             }
             return
         }
@@ -49,18 +50,17 @@ class LoginViewModel @Inject constructor(private val repository: LogInRepository
 
         if (!isValidEmail) {
             viewModelScope.launch {
-                _sideEffect.emit(LoginSideEffect.ShowError("Enter correct email"))
+                _sideEffect.emit(LoginSideEffect.ShowError(GetStringIds.enterCorrectEmail))
             }
             return
         }
 
         viewModelScope.launch {
-            val request = AuthRequestDto(email = email, password = password)
-            repository.logIn(request).collect { resource ->
+            loginUserUseCase(email = email, password = password).collect { resource ->
                 when (resource) {
                     is Resource.Error -> {
                         _state.update { it.copy(loader = false) }
-                        _sideEffect.emit(LoginSideEffect.ShowError(resource.message))
+                        _sideEffect.emit(LoginSideEffect.ShowResourceError(resource.message))
                     }
 
                     is Resource.Loader -> _state.update { it.copy(loader = resource.isLoading) }
@@ -68,7 +68,7 @@ class LoginViewModel @Inject constructor(private val repository: LogInRepository
                         _state.update { it.copy(loader = false) }
 
                         if (checkBoxIsChecked) {
-                            repository.saveSession(resource.data.token, email)
+                            saveSessionUseCase(resource.data.token, email)
                         }
                         _sideEffect.emit(LoginSideEffect.NavigateToAcc)
                     }

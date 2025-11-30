@@ -14,38 +14,22 @@ import javax.inject.Inject
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore("user_prefs")
 
 class SessionManager @Inject constructor(@param:ApplicationContext private val context: Context) {
-    companion object {
-        private val KEY_TOKEN = stringPreferencesKey("auth_token")
-        private val KEY_EMAIL = stringPreferencesKey("user_email")
-    }
 
-    suspend fun saveEmail(email: String) {
+    suspend fun <T> save(key: Preferences.Key<T>, value: T) {
         context.dataStore.edit { preferences ->
-            preferences[KEY_EMAIL] = email
+            preferences[key] = value
         }
     }
 
-    fun getEmail(): Flow<String?> {
+    fun <T> get(key: Preferences.Key<T>): Flow<T?> {
         return context.dataStore.data.map { preferences ->
-            preferences[KEY_EMAIL]
-        }
-    }
-    suspend fun saveToken(token: String) {
-        context.dataStore.edit { prefs ->
-            prefs[KEY_TOKEN] = token
-        }
-    }
-
-    fun getToken(): Flow<String?> {
-        return context.dataStore.data.map { prefs ->
-            prefs[KEY_TOKEN]
+            preferences[key]
         }
     }
 
     suspend fun clearSession() {
         context.dataStore.edit { preferences ->
-            preferences.remove(KEY_TOKEN)
-            preferences.remove(KEY_EMAIL)
+            preferences.clear()
         }
     }
 }

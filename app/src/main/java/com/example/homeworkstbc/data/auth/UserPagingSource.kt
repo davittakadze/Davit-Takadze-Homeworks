@@ -2,13 +2,13 @@ package com.example.homeworkstbc.data.auth
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.homeworkstbc.data.auth.ApiService.UserApiService
-import com.example.homeworkstbc.presentation.screen.home.user.UserDto
+import com.example.homeworkstbc.data.auth.apiService.UserApiService
+import com.example.homeworkstbc.data.auth.model.UsersDto
 
 class UserPagingSource(
     private val apiService: UserApiService
-) : PagingSource<Int, UserDto>() {
-    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, UserDto> {
+) : PagingSource<Int, UsersDto.UserModelDto>() {
+    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, UsersDto.UserModelDto> {
         return try {
             val currentPage = params.key ?: 1
 
@@ -32,7 +32,7 @@ class UserPagingSource(
         }
     }
 
-    override fun getRefreshKey(state: PagingState<Int, UserDto>): Int? {
+    override fun getRefreshKey(state: PagingState<Int, UsersDto.UserModelDto>): Int? {
         return state.anchorPosition?.let { anchorPosition ->
             state.closestPageToPosition(anchorPosition)?.prevKey?.plus(1)
                 ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(1)

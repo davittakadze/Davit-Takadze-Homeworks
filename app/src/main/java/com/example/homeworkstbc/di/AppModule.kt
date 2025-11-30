@@ -1,8 +1,8 @@
 package com.example.homeworkstbc.di
 
-import com.example.homeworkstbc.data.auth.ApiService.LoginApiService
-import com.example.homeworkstbc.data.auth.ApiService.RegisterApiService
-import com.example.homeworkstbc.data.auth.ApiService.UserApiService
+import com.example.homeworkstbc.data.auth.apiService.LoginApiService
+import com.example.homeworkstbc.data.auth.apiService.RegisterApiService
+import com.example.homeworkstbc.data.auth.apiService.UserApiService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
