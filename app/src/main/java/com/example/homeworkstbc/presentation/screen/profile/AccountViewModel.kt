@@ -2,8 +2,8 @@ package com.example.homeworkstbc.presentation.screen.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.domain.use_case.GetUserEmailUseCase
-import com.example.homeworkstbc.domain.use_case.LogoutUserUseCase
+import com.example.homeworkstbc.domain.use_case.auth.GetUserEmailUseCase
+import com.example.homeworkstbc.domain.use_case.auth.LogoutUserUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

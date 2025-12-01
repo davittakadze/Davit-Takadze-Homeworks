@@ -1,6 +1,6 @@
-package com.example.homeworkstbc.data.extension
+package com.example.homeworkstbc.data.common
 
-import com.example.homeworkstbc.domain.Resource
+import com.example.homeworkstbc.domain.model.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

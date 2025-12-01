@@ -1,11 +1,9 @@
-package com.example.homeworkstbc.domain.use_case
+package com.example.homeworkstbc.domain.use_case.register
 
-
-import com.example.homeworkstbc.domain.Resource
+import com.example.homeworkstbc.domain.model.Resource
 import com.example.homeworkstbc.domain.model.RegisterResult
-import com.example.homeworkstbc.domain.repository.RegisterRepository
+import com.example.homeworkstbc.domain.repository.register.RegisterRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
 
 class RegisterUserUseCase @Inject constructor(

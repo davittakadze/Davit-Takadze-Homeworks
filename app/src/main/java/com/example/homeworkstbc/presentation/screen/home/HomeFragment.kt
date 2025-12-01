@@ -21,23 +21,22 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private val userAdapter: UserAdapter by lazy { UserAdapter() }
 
     override fun bind() {
-        setUpAdapter()
+        binding.rvUsers.adapter = userAdapter
+        observe()
     }
 
     override fun listeners() {
         navigateBack()
     }
 
-    private fun navigateBack() {
-        binding.btnBack.setOnClickListener {
+    private fun navigateBack() = with(binding) {
+        btnBack.setOnClickListener {
             val action = HomeFragmentDirections.actionHomeFragmentToAccountFragment(null)
             findNavController().navigate(action)
         }
     }
 
-    private fun setUpAdapter() {
-        binding.rvUsers.adapter = userAdapter
-
+    private fun observe() = with(binding){
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.usersPagingFlow.collectLatest { pagingData ->
                 userAdapter.submitData(pagingData)
@@ -48,11 +47,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             userAdapter.loadStateFlow.collectLatest { loadStates ->
                 val isLoading = loadStates.refresh is LoadState.Loading
 
-                binding.progressBar.isVisible = isLoading
+                progressBar.isVisible = isLoading
 
                 val errorState = loadStates.source.refresh as? LoadState.Error
                 errorState?.let {
-                    binding.root.showSnackBar(
+                    root.showSnackBar(
                         it.error.localizedMessage ?: getString(R.string.unknown_error)
                     )
                 }

@@ -1,7 +1,7 @@
 package com.example.homeworkstbc.data.common
 
 import com.example.homeworkstbc.data.auth.model.ErrorResponseDto
-import com.example.homeworkstbc.domain.Resource
+import com.example.homeworkstbc.domain.model.Resource
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
 import okio.IOException

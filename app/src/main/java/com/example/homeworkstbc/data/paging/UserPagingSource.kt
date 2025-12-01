@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.data.auth
+package com.example.homeworkstbc.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
@@ -18,24 +18,28 @@ class UserPagingSource(
                 return LoadResult.Error(Exception("HTTP Error ${response.code()}"))
             }
 
-            val usersList = response.body() ?: throw NullPointerException("Response body is null")
+            val responseBody = response.body()
 
-            val nextKey = if (currentPage < usersList.totalPages) currentPage + 1 else null
+            if (response.isSuccessful && responseBody != null) {
+                val nextKey = if (currentPage < responseBody.totalPages) currentPage + 1 else null
 
-            LoadResult.Page(
-                data = usersList.data,
-                prevKey = if (currentPage == 1) null else currentPage - 1,
-                nextKey = nextKey
-            )
+                LoadResult.Page(
+                    data = responseBody.data,
+                    prevKey = if (currentPage == 1) null else currentPage - 1,
+                    nextKey = nextKey
+                )
+            } else {
+                LoadResult.Error(Exception("Failed to load data"))
+            }
         } catch (e: Exception) {
             LoadResult.Error(e)
         }
     }
 
     override fun getRefreshKey(state: PagingState<Int, UsersDto.UserModelDto>): Int? {
-        return state.anchorPosition?.let { anchorPosition ->
-            state.closestPageToPosition(anchorPosition)?.prevKey?.plus(1)
-                ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(1)
-        }
+        val anchorPosition = state.anchorPosition ?: return null
+        val page = state.closestPageToPosition(anchorPosition) ?: return null
+
+        return page.nextKey?.minus(1) ?: page.prevKey?.plus(1)
     }
 }

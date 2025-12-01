@@ -1,8 +1,8 @@
-package com.example.homeworkstbc.domain.use_case
+package com.example.homeworkstbc.domain.use_case.home
 
 import androidx.paging.PagingData
 import com.example.homeworkstbc.domain.model.GetUsers
-import com.example.homeworkstbc.domain.repository.HomeRepository
+import com.example.homeworkstbc.domain.repository.home.HomeRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

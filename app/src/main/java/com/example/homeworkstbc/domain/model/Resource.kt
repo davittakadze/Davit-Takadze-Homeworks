@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.domain
+package com.example.homeworkstbc.domain.model
 
 sealed class Resource<out T> {
     data class Success<T>(val data: T) : Resource<T>()

@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.domain.repository
+package com.example.homeworkstbc.domain.repository.profile
 
 import kotlinx.coroutines.flow.Flow
 

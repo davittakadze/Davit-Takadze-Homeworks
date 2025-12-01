@@ -1,15 +1,15 @@
 package com.example.homeworkstbc.di
 
-import com.example.homeworkstbc.data.repository.AccountRepositoryImpl
-import com.example.homeworkstbc.data.repository.HomeRepositoryImpl
-import com.example.homeworkstbc.data.repository.LogInRepositoryImpl
-import com.example.homeworkstbc.data.repository.RegisterRepositoryImpl
-import com.example.homeworkstbc.data.repository.SplashRepositoryImpl
-import com.example.homeworkstbc.domain.repository.AccountRepository
-import com.example.homeworkstbc.domain.repository.HomeRepository
-import com.example.homeworkstbc.domain.repository.LogInRepository
-import com.example.homeworkstbc.domain.repository.RegisterRepository
-import com.example.homeworkstbc.domain.repository.SplashRepository
+import com.example.homeworkstbc.data.repository.profile.AccountRepositoryImpl
+import com.example.homeworkstbc.data.repository.home.HomeRepositoryImpl
+import com.example.homeworkstbc.data.repository.log_in.LogInRepositoryImpl
+import com.example.homeworkstbc.data.repository.register.RegisterRepositoryImpl
+import com.example.homeworkstbc.data.repository.session.SessionRepositoryImpl
+import com.example.homeworkstbc.domain.repository.profile.AccountRepository
+import com.example.homeworkstbc.domain.repository.home.HomeRepository
+import com.example.homeworkstbc.domain.repository.log_in.LogInRepository
+import com.example.homeworkstbc.domain.repository.register.RegisterRepository
+import com.example.homeworkstbc.domain.repository.session.SessionRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -38,5 +38,5 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindSplashRepository(impl: SplashRepositoryImpl): SplashRepository
+    abstract fun bindSessionRepository(impl: SessionRepositoryImpl): SessionRepository
 }

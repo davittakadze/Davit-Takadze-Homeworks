@@ -3,9 +3,9 @@ package com.example.homeworkstbc.presentation.screen.log_in
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.domain.Resource
-import com.example.homeworkstbc.domain.use_case.LoginUserUseCase
-import com.example.homeworkstbc.domain.use_case.SaveSessionUseCase
+import com.example.homeworkstbc.domain.model.Resource
+import com.example.homeworkstbc.domain.use_case.log_in.LoginUserUseCase
+import com.example.homeworkstbc.domain.use_case.auth.SaveSessionUseCase
 import com.example.homeworkstbc.presentation.common.GetStringIds
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow

@@ -1,6 +1,6 @@
-package com.example.homeworkstbc.domain.use_case
+package com.example.homeworkstbc.domain.use_case.auth
 
-import com.example.homeworkstbc.domain.repository.AccountRepository
+import com.example.homeworkstbc.domain.repository.profile.AccountRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

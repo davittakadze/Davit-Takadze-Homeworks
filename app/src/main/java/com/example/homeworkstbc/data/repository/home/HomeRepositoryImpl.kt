@@ -1,14 +1,14 @@
-package com.example.homeworkstbc.data.repository
+package com.example.homeworkstbc.data.repository.home
 
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import com.example.homeworkstbc.data.paging.UserPagingSource
 import com.example.homeworkstbc.data.auth.apiService.UserApiService
-import com.example.homeworkstbc.data.auth.UserPagingSource
 import com.example.homeworkstbc.data.mapper.toDomain
 import com.example.homeworkstbc.domain.model.GetUsers
-import com.example.homeworkstbc.domain.repository.HomeRepository
+import com.example.homeworkstbc.domain.repository.home.HomeRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject

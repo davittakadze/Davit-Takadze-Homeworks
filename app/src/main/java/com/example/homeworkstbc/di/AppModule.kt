@@ -1,8 +1,6 @@
 package com.example.homeworkstbc.di
 
-import com.example.homeworkstbc.data.auth.apiService.LoginApiService
-import com.example.homeworkstbc.data.auth.apiService.RegisterApiService
-import com.example.homeworkstbc.data.auth.apiService.UserApiService
+import com.example.homeworkstbc.BuildConfig
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -18,8 +16,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
-    private const val BASE_URL = "https://reqres.in/api/"
-
     @Provides
     fun provideLoggingInterceptor(): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().apply {
@@ -35,7 +31,7 @@ object AppModule {
             .addInterceptor(loggingInterceptor)
             .addInterceptor { chain ->
                 val newRequest = chain.request().newBuilder()
-                    .addHeader("x-api-key", "reqres-free-v1")
+                    .addHeader("x-api-key", "reqres_54ec3e36f79c4cf98659e1ebfcb3db87")
                     .build()
                 chain.proceed(newRequest)
             }
@@ -50,28 +46,10 @@ object AppModule {
     @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient) : Retrofit {
         return Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(BuildConfig.BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideLoginService(retrofit: Retrofit): LoginApiService {
-        return retrofit.create(LoginApiService::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideRegisterService(retrofit: Retrofit): RegisterApiService {
-        return retrofit.create(RegisterApiService::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideUserService(retrofit: Retrofit): UserApiService {
-        return retrofit.create(UserApiService::class.java)
     }
 
 }

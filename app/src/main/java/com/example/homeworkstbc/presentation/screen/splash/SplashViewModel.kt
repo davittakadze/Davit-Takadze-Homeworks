@@ -2,7 +2,7 @@ package com.example.homeworkstbc.presentation.screen.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.domain.use_case.CheckAuthStatusUseCase
+import com.example.homeworkstbc.domain.use_case.auth.CheckAuthStatusUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

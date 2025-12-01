@@ -1,9 +1,8 @@
-package com.example.homeworkstbc.domain.use_case
+package com.example.homeworkstbc.domain.use_case.log_in
 
-
-import com.example.homeworkstbc.domain.Resource
+import com.example.homeworkstbc.domain.model.Resource
 import com.example.homeworkstbc.domain.model.LoginResult
-import com.example.homeworkstbc.domain.repository.LogInRepository
+import com.example.homeworkstbc.domain.repository.log_in.LogInRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
