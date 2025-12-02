@@ -39,6 +39,10 @@ android {
         jvmTarget = "17"
     }
 
+    packagingOptions {
+        resources.excludes.add("META-INF/versions/9/OSGI-INF/MANIFEST.MF")
+    }
+
     buildFeatures {
         viewBinding = true
     }

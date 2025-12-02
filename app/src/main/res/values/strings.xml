@@ -1,4 +1,11 @@
 <resources>
     <string name="app_name">Homeworks</string>
     <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="security_screen">Security screen</string>
+    <string name="enter_your_passcode">Enter your passcode</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="success">Success</string>
+    <string name="wrong_passcode">Wrong passcode!</string>
+    <!-- TODO: Remove or change this placeholder text -->
 </resources>
