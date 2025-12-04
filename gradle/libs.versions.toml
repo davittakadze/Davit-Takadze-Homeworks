@@ -17,6 +17,7 @@ constraintlayout = "2.2.1"
 navigation = "2.9.6"
 navigationSafeArgsGradlePlugin = "2.9.5"
 retrofit2KotlinxSerializationConverter = "1.0.0"
+roomRuntime = "2.8.4"
 viewpager2Version = "1.1.0"
 ksp = "2.1.21-2.0.2"
 
@@ -24,6 +25,7 @@ ksp = "2.1.21-2.0.2"
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 androidx-navigation-safe-args-gradle-plugin = { module = "androidx.navigation:navigation-safe-args-gradle-plugin", version.ref = "navigationSafeArgsGradlePlugin" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
 androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2Version" }
 coil = { module = "io.coil-kt:coil", version.ref = "coil" }
 coil-svg = { module = "io.coil-kt:coil-svg", version.ref = "coil" }
