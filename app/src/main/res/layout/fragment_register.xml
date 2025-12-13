@@ -105,7 +105,8 @@
         android:textAllCaps="false"
         android:background="@color/transparent"
         android:textSize="14sp"
-        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:textColor="@color/carrot_color"
         android:layout_margin="30dp"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

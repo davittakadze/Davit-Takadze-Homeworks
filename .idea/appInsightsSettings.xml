@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.homeworkstbc" />
+                  <option name="mobileSdkAppId" value="1:586884539426:android:0d311969c0ba44cd61167b" />
+                  <option name="projectId" value="forkify-app-midterm" />
+                  <option name="projectNumber" value="586884539426" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
