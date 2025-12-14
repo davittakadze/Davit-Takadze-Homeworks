@@ -1,9 +1,7 @@
 package com.example.homeworkstbc.di
 
-import com.example.homeworkstbc.data.repository.AuthRepositoryImpl
-import com.example.homeworkstbc.data.repository.RecipeRepositoryImpl
-import com.example.homeworkstbc.domain.repository.AuthRepository
-import com.example.homeworkstbc.domain.repository.RecipeRepository
+import com.example.homeworkstbc.data.repository.MapRepositoryImpl
+import com.example.homeworkstbc.domain.repository.MapRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -16,11 +14,7 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindAuthRepository(authRepository: AuthRepositoryImpl) : AuthRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindRecipeRepository(
-        recipeRepositoryImpl: RecipeRepositoryImpl
-    ): RecipeRepository
+    abstract fun bindMapRepository(
+        mapRepositoryImpl: MapRepositoryImpl
+    ): MapRepository
 }

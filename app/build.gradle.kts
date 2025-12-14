@@ -72,4 +72,14 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(platform(libs.firebase.bom))
     implementation(libs.androidx.core.splashscreen)
+
+    // room
+    val roomVersion = "2.8.4"
+    implementation("androidx.room:room-runtime:${roomVersion}")
+    implementation("androidx.room:room-ktx:${roomVersion}")
+    ksp("androidx.room:room-compiler:${roomVersion}")
+
+    // map
+    implementation(libs.play.services.maps)
+    implementation(libs.play.services.location)
 }
