@@ -1,6 +1,6 @@
 package com.example.homeworkstbc.data.source.remote.apiService
 
-import com.example.homeworkstbc.data.source.local.MapItem
+import com.example.homeworkstbc.data.source.remote.model.MapItemDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -10,5 +10,5 @@ interface ApiService {
     suspend fun getMapData(
         @Query("lat") latitude: Double,
         @Query("lon") longitude: Double
-    ): List<MapItem>
+    ): List<MapItemDto>
 }

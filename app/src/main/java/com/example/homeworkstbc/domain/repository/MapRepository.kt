@@ -1,6 +1,6 @@
 package com.example.homeworkstbc.domain.repository
 
-import com.example.homeworkstbc.data.source.local.MapItem
+import com.example.homeworkstbc.domain.model.MapItem
 import kotlinx.coroutines.flow.Flow
 
 interface MapRepository {

@@ -24,5 +24,6 @@
     <string name="unknown_error_occurred">Unknown error occurred.</string>
     <string name="start_by_searching">Start by searching for a recipe or an ingredient</string>
     <string name="search">Search</string>
+    <string name="info">დეტალური ინფორმაცია არ არის.</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

@@ -1,6 +1,7 @@
 package com.example.homeworkstbc.presentation.screen.map
 
 import androidx.lifecycle.viewModelScope
+import com.example.homeworkstbc.domain.model.MapItem
 import com.example.homeworkstbc.domain.use_case.GetMapItemsUseCase
 import com.example.homeworkstbc.domain.use_case.RefreshMapDataUseCase
 import com.example.homeworkstbc.presentation.common.BaseViewModel
@@ -12,56 +13,84 @@ import javax.inject.Inject
 class MapViewModel @Inject constructor(
     private val getMapItemsUseCase: GetMapItemsUseCase,
     private val refreshMapDataUseCase: RefreshMapDataUseCase
-) : BaseViewModel<MapState, MapSideEffect>( MapState()) {
+) : BaseViewModel<MapState, MapSideEffect>(MapState()) {
+
+    private var isFirstLoad = true
 
     init {
-        viewModelScope.launch {
-            getMapItemsUseCase()
-                .collect { items ->
-                    updateState { currentState ->
-                        currentState.copy(
-                            mapItems = items,
-                            isLoading = false,
-                            jsonContent = items.firstOrNull()?.rawJsonData ?: "მონაცემები არ არის.",
-                            centerOnLocation = items.firstOrNull()
-                        )
-                    }
-                }
-        }
+        requestInitialPermissions()
+        observeLocalMapItems()
+    }
+    private fun requestInitialPermissions() {
         viewModelScope.launch {
             emitSideEffect(MapSideEffect.RequestLocationPermission)
         }
     }
+
+    private fun observeLocalMapItems() {
+        viewModelScope.launch {
+            getMapItemsUseCase().collect { items ->
+                updateState { currentState ->
+                    currentState.copy(
+                        mapItems = items,
+                    )
+                }
+
+                if (isFirstLoad && items.isNotEmpty()) {
+                    items.firstOrNull()?.let { firstItem ->
+                        emitSideEffect(MapSideEffect.CenterMapOnLocation(firstItem))
+                    }
+                    isFirstLoad = false
+                }
+            }
+        }
+    }
+
     fun onEvent(event: MapEvent) {
         when (event) {
             MapEvent.RefreshData -> refreshData()
             is MapEvent.LocationPermissionChanged -> {
                 updateState { it.copy(isLocationPermissionGranted = event.granted) }
-
                 if (event.granted) {
                     refreshData()
                 } else {
-                    refreshData(ignoreLocation = true)
+                    viewModelScope.launch {
+                        emitSideEffect(MapSideEffect.ShowSnackbar("Location is required"))
+                    }
+                }
+            }
+            is MapEvent.OnMarkerClicked -> {
+                val formattedText = buildFormattedAddress(event.item)
+                updateState { currentState ->
+                    currentState.copy(
+                        jsonContent = formattedText,
+                        selectedItem = event.item
+                    )
                 }
             }
         }
     }
 
-    private fun refreshData(ignoreLocation: Boolean = false) {
+    private fun buildFormattedAddress(item: MapItem): String {
+        return StringBuilder().apply {
+            append("Title: ${item.title}\n")
+            append("Description: ${item.description}")
+        }.toString()
+    }
+
+    private fun refreshData() {
+        if (!state.value.isLocationPermissionGranted) {
+            requestInitialPermissions()
+            return
+        }
+
         viewModelScope.launch {
             updateState { it.copy(isLoading = true) }
-            if (!ignoreLocation) {
-                emitSideEffect(MapSideEffect.ShowSnackbar("მდებარეობის ნებართვა საჭიროა ზუსტი მონაცემებისთვის."))
-                updateState { it.copy(isLoading = false) }
-                return@launch
-            }
-
             try {
                 refreshMapDataUseCase()
-
-                emitSideEffect(MapSideEffect.ShowSnackbar("მონაცემები წარმატებით განახლდა!"))
+                emitSideEffect(MapSideEffect.ShowSnackbar("Data updated successfully!"))
             } catch (e: Exception) {
-                emitSideEffect(MapSideEffect.ShowSnackbar("ჩატვირთვა ვერ მოხერხდა: ${e.message}"))
+                emitSideEffect(MapSideEffect.ShowSnackbar("${e.message}"))
             } finally {
                 updateState { it.copy(isLoading = false) }
             }
