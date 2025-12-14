@@ -6,7 +6,7 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface DetailsApiService {
-    @GET("api/get")
+    @GET("get")
     suspend fun getRecipeDetails(
         @Query("rId") recipeId: String
     ): Response<SingleRecipeResponseDto>

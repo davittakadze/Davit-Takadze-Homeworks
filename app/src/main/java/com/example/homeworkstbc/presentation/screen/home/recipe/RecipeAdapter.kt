@@ -9,7 +9,7 @@ import coil.load
 import com.example.homeworkstbc.databinding.RecipeItemBinding
 
 class RecipeAdapter(
-    private val onItemClick: (RecipeModel) -> Unit
+    private val onItemClick: (String) -> Unit
 ) : ListAdapter<RecipeModel, RecipeAdapter.RecipeViewHolder>(RecipeDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecipeViewHolder {
@@ -39,7 +39,7 @@ class RecipeAdapter(
             }
 
             binding.root.setOnClickListener {
-                onItemClick(recipe)
+                onItemClick(recipe.id)
             }
         }
     }

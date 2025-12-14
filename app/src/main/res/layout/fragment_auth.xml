@@ -72,7 +72,7 @@
             android:layout_marginHorizontal="15dp"
             android:layout_weight="1"
             android:textAlignment="center"
-            android:textColor="@color/black"
+            android:textColor="@color/carrot_color"
             android:background="@drawable/register_btn_shape"
             android:textAllCaps="false"/>
 

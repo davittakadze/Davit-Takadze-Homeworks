@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#21323A"
     tools:context=".presentation.screen.home.HomeFragment">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -19,7 +20,7 @@
         app:logoScaleType="centerCrop"
         app:menu="@menu/top_bar_menu"
         app:titleCentered="true"
-        app:titleTextColor="@color/black" />
+        app:titleTextColor="@color/gray" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardSearch"
@@ -27,7 +28,8 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         app:cardCornerRadius="24dp"
-        app:cardElevation="6dp"
+        app:cardElevation="2dp"
+        app:strokeColor="@color/gray"
         app:cardUseCompatPadding="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
 
@@ -37,6 +39,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="6dp"
+            android:background="#1A282F"
             android:paddingVertical="6dp">
 
             <androidx.appcompat.widget.AppCompatEditText
@@ -47,7 +50,9 @@
                 android:background="@android:color/transparent"
                 android:hint="@string/search"
                 android:inputType="text"
+                android:textColor="@color/white"
                 android:padding="14dp"
+                android:textColorHint="@color/gray"
                 android:singleLine="true"
                 android:textSize="16sp" />
 

@@ -6,21 +6,18 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class DetailedRecipeDto(
     @SerialName("publisher")
-    val publisher: String?,
+    val publisher: String,
     @SerialName("title")
-    val title: String?,
+    val title: String,
     @SerialName("image_url")
-    val imageUrl: String?,
+    val imageUrl: String,
     @SerialName("recipe_id")
-    val recipeId: String?,
+    val recipeId: String,
 
-    // ახალი, დეტალური ველები
     @SerialName("ingredients")
-    val ingredients: List<IngredientDto>?,
-    @SerialName("social_rank")
-    val socialRank: Double?,
+    val ingredients: List<String>,
     @SerialName("source_url")
-    val sourceUrl: String?,
+    val sourceUrl: String,
     @SerialName("publisher_url")
-    val publisherUrl: String?,
+    val publisherUrl: String,
 )

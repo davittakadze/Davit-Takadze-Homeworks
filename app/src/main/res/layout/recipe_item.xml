@@ -5,9 +5,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    app:cardBackgroundColor="#30434D"
     android:layout_marginHorizontal="12dp"
     android:layout_marginTop="8dp"
     app:cardCornerRadius="10dp"
+    app:strokeWidth="0dp"
     app:cardElevation="4dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -25,7 +27,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"/>
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -35,13 +37,13 @@
             android:textStyle="bold"
             android:maxLines="2"
             android:ellipsize="end"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             app:layout_constraintStart_toEndOf="@id/imgRecipe"
             app:layout_constraintTop_toTopOf="@id/imgRecipe"
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="SALAMI AND BRUSSELS SPROUTS PIZZA WITH HONEY" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvPublisher"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -49,7 +51,7 @@
             android:textSize="14sp"
             android:textColor="@color/gray"
             app:layout_constraintStart_toStartOf="@id/tvTitle"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/tvTitle"
             tools:text="REAL SIMPLE" />
 

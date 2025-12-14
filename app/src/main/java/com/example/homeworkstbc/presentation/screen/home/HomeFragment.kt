@@ -43,8 +43,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             }
         }
     }
-    private fun onItemClick(recipe: RecipeModel) {
-
+    private fun onItemClick(recipeId: String) {
+        val action = HomeFragmentDirections.actionHomeFragmentToDetailsFragment(recipeId = recipeId)
+        findNavController().navigate(action)
     }
 
     private fun setUpAdapter() = with(binding){
@@ -56,9 +57,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         collectFlow(viewModel.sideEffect) {
             when(it) {
                 is HomeSideEffect.NavigateToAuth -> navigateToAuth()
-                is HomeSideEffect.ShowError -> root.showSnackBar(it.message)
+                is HomeSideEffect.ShowError -> {
+                    root.showSnackBar(getString(R.string.no_recipes_found_for_your_query_please_try_again))
+                    adapter.submitList(emptyList())
+                }
                 is HomeSideEffect.ShowRecipes -> {
-                    Log.d("taya", "observe: ${it.data}")
                     adapter.submitList(it.data)
                 }
             }

@@ -3,6 +3,7 @@ package com.example.homeworkstbc.di
 import android.content.Context
 import coil.ImageLoader
 import coil.decode.SvgDecoder
+import com.example.homeworkstbc.data.source.remote.api_service.DetailsApiService
 import com.example.homeworkstbc.data.source.remote.api_service.RecipeApiService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
@@ -58,5 +59,11 @@ object AppModule {
     @Singleton
     fun provideRecipeApiService(retrofit: Retrofit): RecipeApiService {
         return retrofit.create(RecipeApiService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDetailsApiService(retrofit: Retrofit): DetailsApiService {
+        return retrofit.create(DetailsApiService::class.java)
     }
 }

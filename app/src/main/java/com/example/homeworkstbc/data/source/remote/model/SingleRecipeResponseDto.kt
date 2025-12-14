@@ -5,7 +5,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class SingleRecipeResponseDto(
-    // Forkify API-ის შემთხვევაში, დეტალების ობიექტი მოთავსებულია "recipe" ველში
     @SerialName("recipe")
-    val recipe: DetailedRecipeDto?
+    val recipe: DetailedRecipeDto
 )
