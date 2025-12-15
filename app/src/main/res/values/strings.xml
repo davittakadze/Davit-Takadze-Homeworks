@@ -30,5 +30,7 @@
     <string name="ingredients">" Ingredients"</string>
     <string name="recipe_by">"Recipe by: "</string>
     <string name="browser_not_found">Browser not found</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_bookmarks_yet_find_a_nice_recipe_and_bookmark_it">No bookmarks yet. Find a nice recipe and bookmark it</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

@@ -2,8 +2,8 @@ package com.example.homeworkstbc.data.repository
 
 import com.example.homeworkstbc.data.common.CustomAuthException
 import com.example.homeworkstbc.data.common.HandleResponse
-import com.example.homeworkstbc.data.source.local.DataStoreKeys
-import com.example.homeworkstbc.data.source.local.DataStoreManager
+import com.example.homeworkstbc.data.source.local.datastore_pref.DataStoreKeys
+import com.example.homeworkstbc.data.source.local.datastore_pref.DataStoreManager
 import com.example.homeworkstbc.domain.model.Resource
 import com.example.homeworkstbc.domain.repository.AuthRepository
 import com.example.homeworkstbc.domain.validator.AuthErrorEnum

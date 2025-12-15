@@ -1,7 +1,7 @@
 package com.example.homeworkstbc.presentation.mapper
 
 import com.example.homeworkstbc.domain.model.RecipeDetails
-import com.example.homeworkstbc.presentation.screen.details.ingredient.model.RecipeDetailsModel
+import com.example.homeworkstbc.presentation.screen.details.model.RecipeDetailsModel
 
 fun RecipeDetails.toPresentation(): RecipeDetailsModel {
     return RecipeDetailsModel(

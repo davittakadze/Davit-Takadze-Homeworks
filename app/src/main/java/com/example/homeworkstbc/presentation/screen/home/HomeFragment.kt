@@ -1,17 +1,15 @@
 package com.example.homeworkstbc.presentation.screen.home
 
-import android.util.Log
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.databinding.FragmentHomeBinding
-import com.example.homeworkstbc.domain.model.Recipe
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow
 import com.example.homeworkstbc.presentation.extension.showSnackBar
-import com.example.homeworkstbc.presentation.screen.home.recipe.RecipeAdapter
-import com.example.homeworkstbc.presentation.screen.home.recipe.RecipeModel
+import com.example.homeworkstbc.presentation.screen.home.adapter.RecipeAdapter
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -29,6 +27,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         btnSearch.setOnClickListener {
             val recipe = etSearch.text.toString()
             viewModel.onEvent(HomeEvent.SearchRecipes(recipe))
+        }
+        toolbar.setOnClickListener {
+            val action = HomeFragmentDirections.actionHomeFragmentToFavoriteFragment()
+            findNavController().navigate(action)
         }
     }
 
@@ -61,10 +63,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                     root.showSnackBar(getString(R.string.no_recipes_found_for_your_query_please_try_again))
                     adapter.submitList(emptyList())
                 }
-                is HomeSideEffect.ShowRecipes -> {
-                    adapter.submitList(it.data)
-                }
             }
+        }
+        collectFlow(viewModel.state) {
+            if(it.recipes.isNotEmpty()) adapter.submitList(it.recipes)
+            progressBar.isVisible = it.loader
         }
     }
 

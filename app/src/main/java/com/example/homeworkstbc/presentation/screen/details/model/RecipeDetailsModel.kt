@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.presentation.screen.details.ingredient.model
+package com.example.homeworkstbc.presentation.screen.details.model
 
 class RecipeDetailsModel(
     val id: String,

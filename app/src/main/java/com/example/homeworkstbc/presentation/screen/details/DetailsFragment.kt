@@ -11,8 +11,8 @@ import com.example.homeworkstbc.databinding.FragmentDetailsBinding
 import com.example.homeworkstbc.presentation.common.BaseFragment
 import com.example.homeworkstbc.presentation.extension.collectFlow
 import com.example.homeworkstbc.presentation.extension.showSnackBar
-import com.example.homeworkstbc.presentation.screen.details.ingredient.IngredientsAdapter
-import com.example.homeworkstbc.presentation.screen.details.ingredient.model.RecipeDetailsModel
+import com.example.homeworkstbc.presentation.screen.details.adapter.IngredientsAdapter
+import com.example.homeworkstbc.presentation.screen.details.model.RecipeDetailsModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.core.net.toUri
 
@@ -41,11 +41,13 @@ class DetailsFragment : BaseFragment<FragmentDetailsBinding>(FragmentDetailsBind
         collectFlow(viewModel.sideEffect) { effect ->
             when (effect) {
                 is DetailsSideEffect.ShowError -> root.showSnackBar(getString(R.string.details_not_found))
-                is DetailsSideEffect.ShowRecipeDetails -> loadDetails(effect.recipeDetails)
+                is DetailsSideEffect.OpenUrl -> openUrlInBrowser(effect.url)
             }
         }
 
         collectFlow(viewModel.state) {
+            if (it.recipeDetails != null) loadDetails(it.recipeDetails)
+
             val drawableRes =
                 if (it.isFavorite) R.drawable.ic_favorite_filled_red
                 else R.drawable.favourite_ic
@@ -62,7 +64,7 @@ class DetailsFragment : BaseFragment<FragmentDetailsBinding>(FragmentDetailsBind
         adapter.submitList(recipeDetails.ingredients)
 
         btnRecipeUrl.setOnClickListener {
-            openUrlInBrowser(recipeDetails.sourceUrl)
+            viewModel.onEvent(DetailsEvent.OpenUrlClicked(recipeDetails.sourceUrl))
         }
 
         tvTitle.text = recipeDetails.title
@@ -71,14 +73,13 @@ class DetailsFragment : BaseFragment<FragmentDetailsBinding>(FragmentDetailsBind
             recipeDetails.ingredients.size.toString().plus(getString(R.string.ingredients))
     }
 
-    private fun openUrlInBrowser(url: String) {
-
+    private fun openUrlInBrowser(url: String) = with(binding) {
         val intent = Intent(Intent.ACTION_VIEW, url.toUri())
 
         try {
             startActivity(intent)
         } catch (e: Exception) {
-            binding.root.showSnackBar(getString(R.string.browser_not_found))
+            root.showSnackBar(getString(R.string.browser_not_found))
         }
     }
 

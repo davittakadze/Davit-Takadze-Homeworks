@@ -12,10 +12,13 @@ import jakarta.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(private val logOutUserUseCase: LogOutUserUseCase, private val searchRecipesUseCase: SearchRecipesUseCase) : BaseViewModel<HomeState, HomeSideEffect>(HomeState()) {
+class HomeViewModel @Inject constructor(
+    private val logOutUserUseCase: LogOutUserUseCase,
+    private val searchRecipesUseCase: SearchRecipesUseCase
+) : BaseViewModel<HomeState, HomeSideEffect>(HomeState()) {
 
     fun onEvent(event: HomeEvent) {
-        when(event) {
+        when (event) {
             is HomeEvent.LogOut -> logOut()
             is HomeEvent.SearchRecipes -> searchRecipes(event.recipe)
         }
@@ -31,17 +34,22 @@ class HomeViewModel @Inject constructor(private val logOutUserUseCase: LogOutUse
     private fun searchRecipes(recipe: String) {
         viewModelScope.launch {
             searchRecipesUseCase.invoke(recipe).collect { resource ->
-                when(resource) {
+                when (resource) {
                     is Resource.Error -> {
                         updateState { it.copy(loader = false) }
                         emitSideEffect(HomeSideEffect.ShowError(resource.message.toString()))
                     }
+
                     is Resource.Loader -> {
                         updateState { it.copy(loader = true) }
                     }
+
                     is Resource.Success -> {
-                        updateState { it.copy(loader = false) }
-                        emitSideEffect(HomeSideEffect.ShowRecipes(resource.data.map { it.toPresentation() }))
+                        updateState { state ->
+                            state.copy(
+                                loader = false,
+                                recipes = resource.data.map { it.toPresentation() })
+                        }
                     }
                 }
             }

@@ -1,4 +1,4 @@
-package com.example.homeworkstbc.presentation.screen.home.recipe
+package com.example.homeworkstbc.presentation.screen.home.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.homeworkstbc.databinding.RecipeItemBinding
+import com.example.homeworkstbc.presentation.screen.home.model.RecipeModel
 
 class RecipeAdapter(
     private val onItemClick: (String) -> Unit
@@ -44,7 +45,7 @@ class RecipeAdapter(
         }
     }
 }
-class RecipeDiffCallback : DiffUtil.ItemCallback<RecipeModel>() {
+private class RecipeDiffCallback : DiffUtil.ItemCallback<RecipeModel>() {
     override fun areItemsTheSame(oldItem: RecipeModel, newItem: RecipeModel): Boolean {
         return oldItem.id == newItem.id
     }
