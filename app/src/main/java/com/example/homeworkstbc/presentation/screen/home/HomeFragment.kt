@@ -28,10 +28,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             val recipe = etSearch.text.toString()
             viewModel.onEvent(HomeEvent.SearchRecipes(recipe))
         }
-        toolbar.setOnClickListener {
-            val action = HomeFragmentDirections.actionHomeFragmentToFavoriteFragment()
-            findNavController().navigate(action)
-        }
+//        toolbar.setOnClickListener {
+//            val action = HomeFragmentDirections.
+//            findNavController().navigate(action)
+//        }
     }
 
     private fun clickOnLogOut() = with(binding) {
@@ -58,7 +58,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun observe() = with(binding){
         collectFlow(viewModel.sideEffect) {
             when(it) {
-                is HomeSideEffect.NavigateToAuth -> navigateToAuth()
+                is HomeSideEffect.NavigateToAuth -> {
+                    findNavController().navigate(R.id.nav_graph) {
+                        popUpTo(R.id.nav_graph) {
+                            inclusive = true
+                        }
+                    }
+                }
                 is HomeSideEffect.ShowError -> {
                     root.showSnackBar(getString(R.string.no_recipes_found_for_your_query_please_try_again))
                     adapter.submitList(emptyList())
@@ -71,8 +77,4 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         }
     }
 
-    private fun navigateToAuth() {
-        val action = HomeFragmentDirections.actionHomeFragmentToAuthFragment()
-        findNavController().navigate(action)
-    }
 }

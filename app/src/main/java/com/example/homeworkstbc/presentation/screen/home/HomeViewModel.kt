@@ -37,6 +37,7 @@ class HomeViewModel @Inject constructor(
                 when (resource) {
                     is Resource.Error -> {
                         updateState { it.copy(loader = false) }
+
                         emitSideEffect(HomeSideEffect.ShowError(resource.message.toString()))
                     }
 

@@ -39,7 +39,7 @@ class RecipeAdapter(
                 crossfade(true)
             }
 
-            binding.root.setOnClickListener {
+            root.setOnClickListener {
                 onItemClick(recipe.id)
             }
         }

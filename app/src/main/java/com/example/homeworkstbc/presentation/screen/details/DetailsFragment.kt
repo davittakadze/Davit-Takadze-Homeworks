@@ -3,7 +3,6 @@ package com.example.homeworkstbc.presentation.screen.details
 import android.content.Intent
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import coil.load
 import com.example.homeworkstbc.R
@@ -15,6 +14,7 @@ import com.example.homeworkstbc.presentation.screen.details.adapter.IngredientsA
 import com.example.homeworkstbc.presentation.screen.details.model.RecipeDetailsModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.core.net.toUri
+import androidx.navigation.fragment.navArgs
 
 @AndroidEntryPoint
 class DetailsFragment : BaseFragment<FragmentDetailsBinding>(FragmentDetailsBinding::inflate) {

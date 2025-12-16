@@ -8,6 +8,6 @@ fun FavoriteRecipeEntity.toDomain() : Recipe {
         id = recipeId,
         title = title,
         publisher = publisher,
-        imageUrl = imageUrl
+        imageUrl = imageUrl,
     )
 }

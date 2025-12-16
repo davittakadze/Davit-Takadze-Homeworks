@@ -9,7 +9,7 @@ import coil.load
 import com.example.homeworkstbc.databinding.ItemFavoriteBinding
 import com.example.homeworkstbc.presentation.screen.home.model.RecipeModel
 
-class FavoritesAdapter: ListAdapter<RecipeModel, FavoritesAdapter.FavoritesViewHolder>(FavoritesDiffUtil()) {
+class FavoritesAdapter(private val onClickListener: (String) -> Unit): ListAdapter<RecipeModel, FavoritesAdapter.FavoritesViewHolder>(FavoritesDiffUtil()) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -34,6 +34,9 @@ class FavoritesAdapter: ListAdapter<RecipeModel, FavoritesAdapter.FavoritesViewH
             val recipe = getItem(bindingAdapterPosition)
             tvRecipeTitle.text = recipe.title
             ivRecipeImage.load(recipe.imageUrl)
+            root.setOnClickListener {
+                onClickListener.invoke(recipe.id)
+            }
         }
     }
 }

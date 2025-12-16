@@ -32,5 +32,11 @@
     <string name="browser_not_found">Browser not found</string>
     <string name="favorites">Favorites</string>
     <string name="no_bookmarks_yet_find_a_nice_recipe_and_bookmark_it">No bookmarks yet. Find a nice recipe and bookmark it</string>
+    <string name="recipe_saved_successfully">Recipe saved successfully</string>
+    <string name="my_own_recipes">My own recipes</string>
+    <string name="instuctions">Instuctions:</string>
+    <string name="add_ingredients">Add ingredients</string>
+    <string name="save_recipe">Save Recipe</string>
+    <string name="add_ingredient">Add Ingredient</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

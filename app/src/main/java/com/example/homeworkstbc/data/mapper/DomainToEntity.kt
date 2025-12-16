@@ -11,6 +11,8 @@ fun RecipeDetails.toFavoriteEntity(userId: String): FavoriteRecipeEntity {
         publisher = publisher,
         ingredients = ingredients,
         sourceUrl = sourceUrl,
-        userId = userId
+        userId = userId,
+        isFavorite = true,
+        isOwnRecipe = false
     )
 }

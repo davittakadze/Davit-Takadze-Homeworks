@@ -14,9 +14,12 @@ interface FavoriteRecipeDao {
     @Query("DELETE FROM favorite_recipes WHERE recipeId = :recipeId AND userId = :userId")
     suspend fun removeRecipeFromFavorites(recipeId: String, userId: String)
 
-    @Query("SELECT * FROM favorite_recipes WHERE userId = :userId")
+    @Query("SELECT * FROM favorite_recipes WHERE userId = :userId AND is_favorite = 1")
     fun getFavoriteRecipes(userId: String): Flow<List<FavoriteRecipeEntity>>
 
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_recipes WHERE recipeId = :recipeId AND userId = :userId LIMIT 1)")
     fun isFavorite(recipeId: String, userId: String): Flow<Boolean>
+
+    @Query("SELECT * FROM favorite_recipes WHERE userId = :userId AND is_own_recipe = 1")
+    fun getOwnRecipes(userId: String): Flow<List<FavoriteRecipeEntity>>
 }

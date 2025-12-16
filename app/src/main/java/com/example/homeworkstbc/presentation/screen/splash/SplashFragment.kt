@@ -31,7 +31,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
     }
 
     private fun navigateToHome() {
-        val action = SplashFragmentDirections.actionSplashFragmentToHomeFragment()
+        val action = SplashFragmentDirections.actionSplashFragmentToMainFlow()
         findNavController().navigate(action)
     }
 

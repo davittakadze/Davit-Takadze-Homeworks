@@ -36,7 +36,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
         collectFlow(viewModel.sideEffect) { sideEffect ->
             when (sideEffect) {
                 is RegisterSideEffect.NavigateToHome -> {
-                    val action = RegisterFragmentDirections.actionRegisterFragmentToHomeFragment()
+                    val action = RegisterFragmentDirections.actionRegisterFragmentToMainFlow()
                     findNavController().navigate(action)
                 }
 
