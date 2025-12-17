@@ -46,7 +46,6 @@
         app:layout_constraintTop_toBottomOf="@id/imgRecipe"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:text="Best pizza ever"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="15dp"
         android:textStyle="bold"
@@ -61,7 +60,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginHorizontal="20dp"
-        android:text="Recipe by: Best Publisher"
         android:layout_marginTop="8dp"
         android:textColor="@color/gray"
         android:textSize="16sp"/>
@@ -81,7 +79,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/lineTop"
-        android:text="Ingredients (5)"
         android:textAlignment="center"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -97,7 +94,6 @@
         android:layout_marginHorizontal="20dp"
         android:layout_marginVertical="10dp"
         app:layout_constraintBottom_toTopOf="@id/lineBottom"/>
-
 
     <View
         android:id="@+id/lineBottom"
@@ -133,7 +129,7 @@
         android:background="@drawable/log_in_btn_shape"
         android:layout_marginHorizontal="20dp"
         android:elevation="4dp"
-        android:text="open original recipe"
+        android:text="@string/open_original_recipe"
         android:textColor="@color/white"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

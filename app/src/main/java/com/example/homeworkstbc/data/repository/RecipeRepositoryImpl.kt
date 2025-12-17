@@ -24,7 +24,7 @@ class RecipeRepositoryImpl @Inject constructor(
     private val handleResponse: HandleResponse,
     private val detailsApiService: DetailsApiService,
     private val recipeDao: RecipeDao,
-    private val firebaseAuth: FirebaseAuth
+    private val firebaseAuth: FirebaseAuth,
 ) : RecipeRepository {
 
     override fun searchRecipes(query: String): Flow<Resource<List<Recipe>>> {
@@ -45,7 +45,11 @@ class RecipeRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun addOwnRecipe(title: String, instructions: String, ingredients: List<String>) {
+    override suspend fun addOwnRecipe(
+        title: String,
+        instructions: String,
+        ingredients: List<String>,
+    ) {
         val currentUserId = firebaseAuth.currentUser?.uid ?: ""
         val newRecipeEntity = FavoriteRecipeEntity(
             recipeId = UUID.randomUUID().toString(),
@@ -71,5 +75,10 @@ class RecipeRepositoryImpl @Inject constructor(
                 entity.toDomainMyRecipe()
             }
         }
+    }
+
+    override suspend fun deleteMyRecipe(recipeId: String) {
+        val userId = firebaseAuth.currentUser?.uid ?: ""
+        recipeDao.deleteOwnRecipe(recipeId = recipeId, userId = userId)
     }
 }

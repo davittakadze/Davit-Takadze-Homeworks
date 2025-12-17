@@ -1,4 +1,6 @@
 package com.example.homeworkstbc.presentation.screen.my_recipe_details
 
-class MyRecipeDetailsSideEffect {
+sealed interface MyRecipeDetailsSideEffect {
+    object ShowError : MyRecipeDetailsSideEffect
+    object NavigateBack : MyRecipeDetailsSideEffect
 }

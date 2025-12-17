@@ -28,10 +28,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             val recipe = etSearch.text.toString()
             viewModel.onEvent(HomeEvent.SearchRecipes(recipe))
         }
-//        toolbar.setOnClickListener {
-//            val action = HomeFragmentDirections.
-//            findNavController().navigate(action)
-//        }
     }
 
     private fun clickOnLogOut() = with(binding) {

@@ -1,6 +1,5 @@
 package com.example.homeworkstbc.presentation.screen.home
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.homeworkstbc.domain.model.Resource
 import com.example.homeworkstbc.domain.use_case.auth.LogOutUserUseCase

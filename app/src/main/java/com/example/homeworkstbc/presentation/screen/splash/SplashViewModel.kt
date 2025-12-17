@@ -10,12 +10,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class SplashViewModel @Inject constructor(private val checkAuthStatusUseCase: CheckAuthStatusUseCase) : BaseViewModel<SplashState, SplashSideEffect> (SplashState()) {
+class SplashViewModel @Inject constructor(private val checkAuthStatusUseCase: CheckAuthStatusUseCase) :
+    BaseViewModel<SplashState, SplashSideEffect>(SplashState()) {
     private var splashJob: Job? = null
 
 
     fun onEvent(event: SplashEvent) {
-        when(event) {
+        when (event) {
             SplashEvent.OnStartSplash -> onStartSplash()
             SplashEvent.OnStopSplash -> onStopSplash()
         }
@@ -28,7 +29,7 @@ class SplashViewModel @Inject constructor(private val checkAuthStatusUseCase: Ch
 
             val isAuthorized = checkAuthStatusUseCase.invoke()
 
-            if(isAuthorized) {
+            if (isAuthorized) {
                 emitSideEffect(SplashSideEffect.NavigateToHome)
                 updateState { it.copy(loader = false) }
             } else {

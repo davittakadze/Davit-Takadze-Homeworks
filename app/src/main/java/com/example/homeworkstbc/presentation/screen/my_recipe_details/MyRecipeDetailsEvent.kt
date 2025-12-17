@@ -4,4 +4,5 @@ import com.example.homeworkstbc.presentation.screen.myRecipes.model.MyRecipeMode
 
 sealed interface MyRecipeDetailsEvent {
     data class LoadMyRecipe(val recipe: MyRecipeModel) : MyRecipeDetailsEvent
+    object DeleteMyRecipe : MyRecipeDetailsEvent
 }

@@ -22,4 +22,7 @@ interface RecipeDao {
 
     @Query("SELECT * FROM favorite_recipes WHERE userId = :userId AND is_own_recipe = 1")
     fun getOwnRecipes(userId: String): Flow<List<FavoriteRecipeEntity>>
+
+    @Query("DELETE FROM favorite_recipes WHERE recipeId = :recipeId AND userId = :userId")
+    suspend fun deleteOwnRecipe(recipeId: String, userId: String)
 }

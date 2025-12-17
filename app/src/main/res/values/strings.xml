@@ -43,5 +43,7 @@
     <string name="instructions">Instructions</string>
     <string name="create_your_recipe">Create your recipe</string>
     <string name="please_fill_all_fields">Please fill all fields</string>
+    <string name="recipe_id_not_found">Recipe id not found</string>
+    <string name="open_original_recipe">open original recipe</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

@@ -81,7 +81,7 @@
         android:id="@+id/btnSave"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Save Recipe"
+        android:text="@string/save_recipe"
         android:textColor="@color/white"
         android:layout_marginHorizontal="20dp"
         android:textAllCaps="false"

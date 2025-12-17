@@ -13,7 +13,6 @@ data class DetailedRecipeDto(
     val imageUrl: String,
     @SerialName("recipe_id")
     val recipeId: String,
-
     @SerialName("ingredients")
     val ingredients: List<String>,
     @SerialName("source_url")

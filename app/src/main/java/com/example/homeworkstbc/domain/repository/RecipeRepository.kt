@@ -12,4 +12,5 @@ interface RecipeRepository {
     fun getRecipeDetails(id: String): Flow<Resource<RecipeDetails>>
     suspend fun addOwnRecipe(title: String, instructions: String, ingredients: List<String>)
     fun getOwnRecipes(): Flow<List<MyRecipe>>
+    suspend fun deleteMyRecipe(recipeId: String)
 }

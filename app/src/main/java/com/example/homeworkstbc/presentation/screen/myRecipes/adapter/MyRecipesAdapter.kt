@@ -8,8 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.databinding.ItemMyRecipeBinding
-import com.example.homeworkstbc.databinding.RecipeItemBinding
-import com.example.homeworkstbc.presentation.screen.home.model.RecipeModel
 import com.example.homeworkstbc.presentation.screen.myRecipes.model.MyRecipeModel
 
 class MyRecipesAdapter(
