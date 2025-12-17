@@ -3,7 +3,7 @@ package com.example.homeworkstbc.di
 import android.content.Context
 import androidx.room.Room
 import com.example.homeworkstbc.data.source.local.room.AppDatabase
-import com.example.homeworkstbc.data.source.local.room.FavoriteRecipeDao
+import com.example.homeworkstbc.data.source.local.room.RecipeDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,7 +25,7 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideFavoriteRecipeDao(appDatabase: AppDatabase): FavoriteRecipeDao {
+    fun provideFavoriteRecipeDao(appDatabase: AppDatabase): RecipeDao {
         return appDatabase.favoriteRecipeDao()
     }
 }

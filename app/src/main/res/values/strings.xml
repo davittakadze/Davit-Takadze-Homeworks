@@ -38,5 +38,10 @@
     <string name="add_ingredients">Add ingredients</string>
     <string name="save_recipe">Save Recipe</string>
     <string name="add_ingredient">Add Ingredient</string>
+    <string name="add_ingredient_input">Add Ingredient Input</string>
+    <string name="recipe_title">Recipe Title</string>
+    <string name="instructions">Instructions</string>
+    <string name="create_your_recipe">Create your recipe</string>
+    <string name="please_fill_all_fields">Please fill all fields</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

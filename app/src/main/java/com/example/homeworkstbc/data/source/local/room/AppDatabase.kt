@@ -7,5 +7,5 @@ import androidx.room.TypeConverters
 @Database(entities = [FavoriteRecipeEntity::class], version = 1, exportSchema = false)
 @TypeConverters(Converter::class)
 abstract class AppDatabase : RoomDatabase() {
-    abstract fun favoriteRecipeDao(): FavoriteRecipeDao
+    abstract fun favoriteRecipeDao(): RecipeDao
 }

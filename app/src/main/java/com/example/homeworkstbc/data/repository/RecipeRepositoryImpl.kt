@@ -4,7 +4,7 @@ import com.example.homeworkstbc.data.common.HandleResponse
 import com.example.homeworkstbc.data.common.asResource
 import com.example.homeworkstbc.data.mapper.toDomain
 import com.example.homeworkstbc.data.mapper.toDomainMyRecipe
-import com.example.homeworkstbc.data.source.local.room.FavoriteRecipeDao
+import com.example.homeworkstbc.data.source.local.room.RecipeDao
 import com.example.homeworkstbc.data.source.local.room.FavoriteRecipeEntity
 import com.example.homeworkstbc.data.source.remote.api_service.DetailsApiService
 import com.example.homeworkstbc.data.source.remote.api_service.RecipeApiService
@@ -23,7 +23,7 @@ class RecipeRepositoryImpl @Inject constructor(
     private val recipeApiService: RecipeApiService,
     private val handleResponse: HandleResponse,
     private val detailsApiService: DetailsApiService,
-    private val recipeDao: FavoriteRecipeDao,
+    private val recipeDao: RecipeDao,
     private val firebaseAuth: FirebaseAuth
 ) : RecipeRepository {
 

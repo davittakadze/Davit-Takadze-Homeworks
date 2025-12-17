@@ -22,7 +22,7 @@ class AddRecipeViewModel @Inject constructor(
             is AddRecipeEvent.TitleChanged -> updateTitle(event.text)
             is AddRecipeEvent.InstructionsChanged -> updateInstructions(event.text)
             is AddRecipeEvent.IngredientChanged -> updateIngredient(event.position, event.text)
-            is AddRecipeEvent.SaveRecipe -> saveRecipe()
+            is AddRecipeEvent.SaveRecipe -> saveRecipe(event.title, event.instructions, event.ingredients)
         }
     }
 
@@ -63,14 +63,11 @@ class AddRecipeViewModel @Inject constructor(
         }
     }
 
-    private fun saveRecipe() {
+    private fun saveRecipe(title: String, instructions: String, ingredients: List<String>) {
         viewModelScope.launch {
-            val title = state.value.title
-            val instructions = state.value.instructions
-            val ingredients = state.value.ingredients
-            val validation = validateRecipeInputUseCase.invoke(title,ingredients)
+            val validation = validateRecipeInputUseCase(title, ingredients)
             if (!validation) {
-                emitSideEffect(AddRecipeSideEffect.ShowError("Please fill all fields"))
+                emitSideEffect(AddRecipeSideEffect.ShowError)
                 return@launch
             }
             addRecipeUseCase(title, instructions, ingredients)

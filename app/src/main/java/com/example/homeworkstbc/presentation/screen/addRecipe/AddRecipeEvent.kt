@@ -6,5 +6,5 @@ sealed interface AddRecipeEvent {
     data class TitleChanged(val text: String) : AddRecipeEvent
     data class InstructionsChanged(val text: String) : AddRecipeEvent
     data class IngredientChanged(val position: Int, val text: String) : AddRecipeEvent
-    data object SaveRecipe : AddRecipeEvent
+    data class SaveRecipe(val title: String, val instructions: String, val ingredients: List<String>) : AddRecipeEvent
 }
