@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "196080128968",
+    "project_id": "notifications-app-3c600",
+    "storage_bucket": "notifications-app-3c600.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:196080128968:android:3d5a4c510057bfe6e6a6fd",
+        "android_client_info": {
+          "package_name": "com.example.homeworkstbc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAiHzbsEzLhRFYMllY7crPfzkUY34tfAWg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

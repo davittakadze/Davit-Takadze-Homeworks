@@ -15,10 +15,10 @@ import javax.inject.Inject
 class LogInRepositoryImpl @Inject constructor(
     private val loginApiService: LoginApiService,
     private val sessionManager: SessionRepositoryImpl,
-    private val handleRepository: HandleResponse
+    private val handleResponse: HandleResponse
 ) : LogInRepository {
     override fun logIn(email: String, password: String): Flow<Resource<LoginResult>> {
-        val result = handleRepository.safeApiCall {
+        val result = handleResponse.safeApiCall {
             loginApiService.logIn(AuthRequestDto(email, password))
         }.asResource { responseDto ->
             LoginResult(token = responseDto.token)

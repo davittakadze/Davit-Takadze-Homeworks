@@ -22,6 +22,7 @@
         android:name="com.example.homeworkstbc.presentation.screen.sign_up.RegisterFragment"
         android:label="fragment_register"
         tools:layout="@layout/fragment_register" >
+        <deepLink app:uri="homeworkstbc://registration" />
         <action
             android:id="@+id/action_registerFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
@@ -31,6 +32,7 @@
         android:name="com.example.homeworkstbc.presentation.screen.profile.AccountFragment"
         android:label="fragment_account"
         tools:layout="@layout/fragment_account" >
+        <deepLink app:uri="homeworkstbc://account" />
         <action
             android:id="@+id/action_accountFragment_to_loginFragment"
             app:destination="@id/loginFragment" />

@@ -23,4 +23,6 @@
     <string name="repeated_password_is_not_same">Repeated password is not same</string>
     <string name="unknown_error">Unknown Error</string>
     <string name="back_to_log_in">Back to log in</string>
+    <string name="go_to_home_screen">go to home screen</string>
+    <string name="go_to_registration_screen">go to registration screen</string>
 </resources>
