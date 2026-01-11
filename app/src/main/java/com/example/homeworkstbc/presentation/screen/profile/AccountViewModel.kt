@@ -45,6 +45,7 @@ class AccountViewModel @Inject constructor(private val getUserEmailUseCase: GetU
     private fun logOut() {
         viewModelScope.launch {
             logoutUserUseCase.invoke()
+
             _sideEffect.emit(AccountSideEffect.NavigateToLogin)
         }
     }

@@ -25,4 +25,7 @@
     <string name="back_to_log_in">Back to log in</string>
     <string name="go_to_home_screen">go to home screen</string>
     <string name="go_to_registration_screen">go to registration screen</string>
+    <string name="notification_permission_is_required_to_show_notifications">Notification permission is required to show notifications</string>
+    <string name="notifications_permission_is_required_to_show_notifications">Notifications permission is required to show notifications</string>
+    <string name="go_to_profile">Go to profile</string>
 </resources>

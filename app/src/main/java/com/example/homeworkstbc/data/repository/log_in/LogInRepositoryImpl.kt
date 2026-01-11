@@ -1,13 +1,13 @@
 package com.example.homeworkstbc.data.repository.log_in
 
-import com.example.homeworkstbc.data.auth.apiService.LoginApiService
-import com.example.homeworkstbc.data.auth.model.AuthRequestDto
+import com.example.homeworkstbc.data.remote.apiService.LoginApiService
+import com.example.homeworkstbc.data.remote.model.AuthRequestDto
 import com.example.homeworkstbc.data.common.HandleResponse
-import com.example.homeworkstbc.data.common.asResource
-import com.example.homeworkstbc.data.data_store_module.SessionKeys
+import com.example.homeworkstbc.data.mapper.asResource
 import com.example.homeworkstbc.data.repository.session.SessionRepositoryImpl
+import com.example.homeworkstbc.domain.data_store_module.SessionKeys
 import com.example.homeworkstbc.domain.model.LoginResult
-import com.example.homeworkstbc.domain.model.Resource
+import com.example.homeworkstbc.domain.common.Resource
 import com.example.homeworkstbc.domain.repository.log_in.LogInRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject

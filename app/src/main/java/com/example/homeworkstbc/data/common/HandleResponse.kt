@@ -1,13 +1,14 @@
 package com.example.homeworkstbc.data.common
 
-import com.example.homeworkstbc.data.auth.model.ErrorResponseDto
-import com.example.homeworkstbc.domain.model.Resource
+import com.example.homeworkstbc.data.remote.model.ErrorResponseDto
+import com.example.homeworkstbc.domain.common.Resource
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
 import okio.IOException
 import retrofit2.HttpException
 import retrofit2.Response
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 
 class HandleResponse @Inject constructor() {
     fun <T> safeApiCall(call: suspend () -> Response<T>) = flow {
@@ -32,6 +33,17 @@ class HandleResponse @Inject constructor() {
             emit(Resource.Error(message = e.message.orEmpty()))
         } catch (e: Exception) {
             emit(Resource.Error("An unexpected error occurred: ${e.message.orEmpty()}"))
+        }
+    }
+
+    fun <T> safeCall(call: suspend () -> T) = flow {
+        emit(Resource.Loader(isLoading = true))
+        try {
+            val result = call()
+            emit(Resource.Success(result))
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            emit(Resource.Error(e.message ?: "Unknown Error"))
         }
     }
 }

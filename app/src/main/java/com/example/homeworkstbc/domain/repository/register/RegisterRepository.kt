@@ -1,6 +1,6 @@
 package com.example.homeworkstbc.domain.repository.register
 
-import com.example.homeworkstbc.domain.model.Resource
+import com.example.homeworkstbc.domain.common.Resource
 import com.example.homeworkstbc.domain.model.RegisterResult
 import kotlinx.coroutines.flow.Flow
 

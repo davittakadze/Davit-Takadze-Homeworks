@@ -3,7 +3,7 @@ package com.example.homeworkstbc.presentation.screen.log_in
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.domain.model.Resource
+import com.example.homeworkstbc.domain.common.Resource
 import com.example.homeworkstbc.domain.use_case.log_in.LoginUserUseCase
 import com.example.homeworkstbc.domain.use_case.auth.SaveSessionUseCase
 import com.example.homeworkstbc.presentation.common.GetStringIds

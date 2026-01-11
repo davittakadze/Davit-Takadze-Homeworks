@@ -9,7 +9,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.NavDeepLinkBuilder
 import com.example.homeworkstbc.App
 import com.example.homeworkstbc.R
-import com.example.homeworkstbc.presentation.MainActivity
+import com.example.homeworkstbc.presentation.screen.activity.MainActivity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton

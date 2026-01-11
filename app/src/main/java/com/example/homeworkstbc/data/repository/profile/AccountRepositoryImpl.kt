@@ -1,7 +1,7 @@
 package com.example.homeworkstbc.data.repository.profile
 
-import com.example.homeworkstbc.data.data_store_module.SessionKeys
 import com.example.homeworkstbc.data.repository.session.SessionRepositoryImpl
+import com.example.homeworkstbc.domain.data_store_module.SessionKeys
 import com.example.homeworkstbc.domain.repository.profile.AccountRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject

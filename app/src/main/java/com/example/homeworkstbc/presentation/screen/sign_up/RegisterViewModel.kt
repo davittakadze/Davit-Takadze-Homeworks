@@ -3,7 +3,7 @@ package com.example.homeworkstbc.presentation.screen.sign_up
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homeworkstbc.domain.model.Resource
+import com.example.homeworkstbc.domain.common.Resource
 import com.example.homeworkstbc.domain.use_case.register.RegisterUserUseCase
 import com.example.homeworkstbc.presentation.common.GetStringIds
 import dagger.hilt.android.lifecycle.HiltViewModel

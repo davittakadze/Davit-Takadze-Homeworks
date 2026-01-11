@@ -2,8 +2,8 @@ package com.example.homeworkstbc.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.homeworkstbc.data.auth.apiService.UserApiService
-import com.example.homeworkstbc.data.auth.model.UsersDto
+import com.example.homeworkstbc.data.remote.apiService.UserApiService
+import com.example.homeworkstbc.data.remote.model.UsersDto
 
 class UserPagingSource(
     private val apiService: UserApiService

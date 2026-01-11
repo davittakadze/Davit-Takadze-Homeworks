@@ -21,21 +21,6 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
-
-        FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
-            if (!task.isSuccessful) {
-                Log.w(
-                    "FirebaseClaudMessage",
-                    "Fetching FCM registration token failed",
-                    task.exception
-                )
-                return@OnCompleteListener
-            }
-
-            val token = task.result
-
-            Log.d("FirebaseClaudMessage", token)
-        })
     }
 
     @SuppressLint("ObsoleteSdkInt")
@@ -54,7 +39,7 @@ class App : Application() {
                 "Channel Two",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = getString(R.string.go_to_registration_screen)
+                description = getString(R.string.go_to_profile)
             }
 
             val notificationManager =

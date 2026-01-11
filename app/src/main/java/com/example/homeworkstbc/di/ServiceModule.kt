@@ -1,8 +1,8 @@
 package com.example.homeworkstbc.di
 
-import com.example.homeworkstbc.data.auth.apiService.LoginApiService
-import com.example.homeworkstbc.data.auth.apiService.RegisterApiService
-import com.example.homeworkstbc.data.auth.apiService.UserApiService
+import com.example.homeworkstbc.data.remote.apiService.LoginApiService
+import com.example.homeworkstbc.data.remote.apiService.RegisterApiService
+import com.example.homeworkstbc.data.remote.apiService.UserApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
