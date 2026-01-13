@@ -25,10 +25,12 @@ class ProfileViewModel @Inject constructor(
     }
 
     private fun setSelectedImage(uri: Uri) {
-        updateState { it.copy(
-             cameraImageUri =  uri,
-            profileImage = uri.toString()
-        ) }
+        updateState {
+            it.copy(
+                cameraImageUri = uri,
+                profileImage = uri.toString()
+            )
+        }
     }
 
     private fun createTempImageFile() {

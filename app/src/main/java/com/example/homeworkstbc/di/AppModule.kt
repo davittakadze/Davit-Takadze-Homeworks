@@ -1,5 +1,6 @@
 package com.example.homeworkstbc.di
 
+import com.example.homeworkstbc.BuildConfig
 import com.example.homeworkstbc.data.remote.apiService.CloudinaryApi
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
@@ -41,7 +42,7 @@ object AppModule {
         val contentType = "application/json".toMediaType()
 
         return Retrofit.Builder()
-            .baseUrl("https://api.cloudinary.com/")
+            .baseUrl(BuildConfig.BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(json.asConverterFactory(contentType))
             .build()

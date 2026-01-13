@@ -6,6 +6,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.core.content.FileProvider
+import com.example.homeworkstbc.data.common.NetworkConstants.CLOUDINARY_CLOUD_NAME
+import com.example.homeworkstbc.data.common.NetworkConstants.CLOUDINARY_PRESET
 import com.example.homeworkstbc.data.remote.apiService.CloudinaryApi
 import com.example.homeworkstbc.domain.repository.ImageRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -37,10 +39,10 @@ class ImageRepositoryImpl @Inject constructor(
             val requestFile = imageBytes.toRequestBody("image/jpeg".toMediaTypeOrNull())
             val filePart = MultipartBody.Part.createFormData("file", "profile.jpg", requestFile)
 
-            val presetPart = "my_homework_preset".toRequestBody("text/plain".toMediaTypeOrNull())
+            val presetPart = CLOUDINARY_PRESET.toRequestBody("text/plain".toMediaTypeOrNull())
 
             val response = api.uploadImage(
-                cloudName = "dxd333fiz",
+                cloudName = CLOUDINARY_CLOUD_NAME,
                 file = filePart,
                 uploadPreset = presetPart
             )
@@ -68,4 +70,5 @@ class ImageRepositoryImpl @Inject constructor(
             tmpFile
         )
     }
+
 }
