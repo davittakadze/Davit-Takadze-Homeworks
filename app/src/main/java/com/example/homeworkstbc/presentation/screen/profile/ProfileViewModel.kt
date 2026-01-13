@@ -14,14 +14,21 @@ import kotlinx.coroutines.launch
 class ProfileViewModel @Inject constructor(
     private val processImageUseCase: ProcessImageUseCase,
     private val createTempImageFileUseCase: CreateTempImageFileUseCase,
-) :
-    BaseViewModel<ProfileState, ProfileEvent, ProfileSideEffect>(ProfileState()) {
+) : BaseViewModel<ProfileState, ProfileEvent, ProfileSideEffect>(ProfileState()) {
 
     override fun onEvent(event: ProfileEvent) {
         when (event) {
-            is ProfileEvent.ProcessImage -> processImage(event.uri)
+            is ProfileEvent.SetSelectedImage -> setSelectedImage(event.uri)
+            is ProfileEvent.UploadCurrentImage -> uploadCurrentImage(event.uri)
             is ProfileEvent.CreateTempImageFile -> createTempImageFile()
         }
+    }
+
+    private fun setSelectedImage(uri: Uri) {
+        updateState { it.copy(
+             cameraImageUri =  uri,
+            profileImage = uri.toString()
+        ) }
     }
 
     private fun createTempImageFile() {
@@ -32,7 +39,7 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    private fun processImage(uri: Uri) {
+    private fun uploadCurrentImage(uri: Uri) {
         viewModelScope.launch {
             updateState { it.copy(isLoading = true) }
 
