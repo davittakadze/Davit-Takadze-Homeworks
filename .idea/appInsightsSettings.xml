@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.homeworkstbc" />
+                  <option name="mobileSdkAppId" value="1:794595424116:android:b8cd58ffa59a8cc8db1e21" />
+                  <option name="projectId" value="camera-homework" />
+                  <option name="projectNumber" value="794595424116" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

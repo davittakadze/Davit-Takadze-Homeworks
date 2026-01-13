@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginHorizontal="30dp"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_take_photo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_bg"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:layout_margin="10dp"
+        android:text="@string/take_a_picture" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_choose_gallery"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/button_bg"
+        android:layout_margin="10dp"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:text="@string/choose_from_galery" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

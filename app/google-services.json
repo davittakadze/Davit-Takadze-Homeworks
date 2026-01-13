@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "794595424116",
+    "project_id": "camera-homework",
+    "storage_bucket": "camera-homework.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794595424116:android:b8cd58ffa59a8cc8db1e21",
+        "android_client_info": {
+          "package_name": "com.example.homeworkstbc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlypXJvRTwuax3JYQOSVJAIgszLpHTmss"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
