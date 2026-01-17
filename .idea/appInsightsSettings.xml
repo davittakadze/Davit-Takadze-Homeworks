@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.homeworkstbc" />
+                  <option name="mobileSdkAppId" value="1:962213509765:android:670b376c8acc2b568287ec" />
+                  <option name="projectId" value="compose-category-app" />
+                  <option name="projectNumber" value="962213509765" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

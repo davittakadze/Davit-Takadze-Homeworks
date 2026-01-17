@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -34,47 +35,72 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.presentation.common.StringEnum
+import com.example.homeworkstbc.presentation.theme.HomeworksTbcTheme
+import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(
     onBackClick: () -> Unit = {},
-    viewModel: LoginViewModel,
+    navigateToHome: () -> Unit = {},
+    viewModel: LoginViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { sideEffect ->
             when (sideEffect) {
-                is LoginSideEffect.NavigateToHome -> snackbarHostState.showSnackbar(
-                    "Success",
-                    duration = SnackbarDuration.Short
-                )
+                is LoginSideEffect.NavigateToHome -> navigateToHome()
 
                 is LoginSideEffect.ShowSnackbar -> {
-                    when(sideEffect.message) {
-                        StringEnum.INCORRECT_EMAIL -> {
-                            snackbarHostState.showSnackbar(
-                                context.getString(R.string.incorrect_email),
-                                duration = SnackbarDuration.Short)
-                        }
-                        StringEnum.INCORRECT_PASSWORD -> {
-                            snackbarHostState.showSnackbar(
-                                context.getString(R.string.incorrect_password),
-                                duration = SnackbarDuration.Short)
-                        }
+                    val messageText = when (sideEffect.message) {
+                        StringEnum.INCORRECT_EMAIL -> context.getString(R.string.incorrect_email)
+                        StringEnum.INCORRECT_PASSWORD -> context.getString(R.string.incorrect_password)
+                        StringEnum.EMPTY_FIELDS -> context.getString(R.string.fill_all_fields)
+                        StringEnum.SOMETHING_WRONG -> context.getString(R.string.something_went_wrong)
+                    }
+
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        snackbarHostState.showSnackbar(
+                            message = messageText,
+                            duration = SnackbarDuration.Short
+                        )
                     }
                 }
             }
         }
     }
 
+    LoginContent(
+        state = state,
+        onBackClick = onBackClick,
+        snackbarHostState = snackbarHostState,
+        onLoginClick = { viewModel.onEvent(LoginEvent.LoginClicked) },
+        onEmailChanged = { viewModel.onEvent(LoginEvent.EmailChanged(it)) },
+        onPasswordChanged = { viewModel.onEvent(LoginEvent.PasswordChanged(it)) }
+    )
+
+}
+
+@Composable
+private fun LoginContent(
+    state: LoginState,
+    onBackClick: () -> Unit,
+    snackbarHostState: SnackbarHostState,
+    onLoginClick: () -> Unit,
+    onEmailChanged: (String) -> Unit,
+    onPasswordChanged: (String) -> Unit,
+) {
     Scaffold(
         snackbarHost = {
             SnackbarHost(hostState = snackbarHostState)
@@ -111,7 +137,7 @@ fun LoginScreen(
 
             OutlinedTextField(
                 value = state.email,
-                onValueChange = { viewModel.onEvent(LoginEvent.EmailChanged(it)) },
+                onValueChange = onEmailChanged,
                 placeholder = {
                     Text(
                         text = stringResource(R.string.email),
@@ -138,7 +164,7 @@ fun LoginScreen(
 
             OutlinedTextField(
                 value = state.password,
-                onValueChange = { viewModel.onEvent(LoginEvent.PasswordChanged(it)) },
+                onValueChange = onPasswordChanged,
                 placeholder = {
                     Text(
                         text = stringResource(R.string.password),
@@ -163,7 +189,7 @@ fun LoginScreen(
             )
 
             Button(
-                onClick = { viewModel.onEvent(LoginEvent.LoginClicked) },
+                onClick = onLoginClick,
                 modifier = Modifier
                     .padding(16.dp)
                     .fillMaxWidth()
@@ -181,10 +207,17 @@ fun LoginScreen(
     }
 }
 
-//@Preview(showBackground = true)
-//@Composable
-//fun LoginScreenPreview() {
-//    HomeworksTbcTheme {
-//        LoginScreen()
-//    }
-//}
+@Preview(showBackground = true)
+@Composable
+fun LoginScreenPreview() {
+    HomeworksTbcTheme {
+        LoginContent(
+            state = LoginState(email = "test@test.com", password = "dzalianParoli"),
+            onBackClick = {},
+            snackbarHostState = remember { SnackbarHostState() },
+            onLoginClick = {},
+            onEmailChanged = {},
+            onPasswordChanged = {}
+        )
+    }
+}

@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -34,49 +35,71 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.presentation.common.StringEnum
+import com.example.homeworkstbc.presentation.theme.HomeworksTbcTheme
+import kotlinx.coroutines.launch
 
 @Composable
 fun RegisterScreen(
     onBackClick: () -> Unit = {},
-    onNextClick: () -> Unit = {},
-    viewModel: RegisterViewModel
+    onSignUpClick: () -> Unit = {},
+    viewModel: RegisterViewModel = hiltViewModel()
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { sideEffect ->
             when (sideEffect) {
-                is RegisterSideEffect.NavigateToUserName -> onNextClick()
+                is RegisterSideEffect.NavigateToHome -> onSignUpClick()
                 is RegisterSideEffect.ShowSnackbar -> {
-                    when(sideEffect.message) {
-                        StringEnum.INCORRECT_EMAIL -> {
-                            snackbarHostState.showSnackbar(
-                                context.getString(R.string.incorrect_email),
-                                duration = SnackbarDuration.Short)
-                        }
-                        StringEnum.INCORRECT_PASSWORD -> {
-                            snackbarHostState.showSnackbar(
-                                context.getString(R.string.incorrect_password),
-                                duration = SnackbarDuration.Short)
-                        }
+                    val message = when (sideEffect.message) {
+                        StringEnum.INCORRECT_EMAIL -> context.getString(R.string.incorrect_email)
+                        StringEnum.INCORRECT_PASSWORD -> context.getString(R.string.incorrect_password)
+                        StringEnum.EMPTY_FIELDS -> context.getString(R.string.fill_all_fields)
+                        StringEnum.SOMETHING_WRONG -> context.getString(R.string.something_went_wrong)
+                    }
+
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        snackbarHostState.showSnackbar(message, duration = SnackbarDuration.Short)
                     }
                 }
             }
         }
     }
+    RegisterContent(
+        state = state,
+        onBackClick = onBackClick,
+        snackbarHostState = snackbarHostState,
+        onEmailChanged = { viewModel.onEvent(RegisterEvent.EmailChanged(it)) },
+        onPasswordChanged = { viewModel.onEvent(RegisterEvent.PasswordChanged(it)) },
+        onNextClicked = { viewModel.onEvent(RegisterEvent.NextClicked) }
+    )
 
-    Scaffold (
+}
+
+@Composable
+private fun RegisterContent(
+    state: RegisterState,
+    onBackClick: () -> Unit,
+    snackbarHostState: SnackbarHostState,
+    onEmailChanged: (String) -> Unit,
+    onPasswordChanged: (String) -> Unit,
+    onNextClicked: () -> Unit
+) {
+    Scaffold(
         snackbarHost = {
             SnackbarHost(hostState = snackbarHostState)
-        }
-    ) { paddingValues ->
+        }) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -84,8 +107,7 @@ fun RegisterScreen(
                 .padding(paddingValues)
         ) {
             IconButton(
-                onClick = onBackClick,
-                modifier = Modifier.padding(top = 50.dp, start = 16.dp)
+                onClick = onBackClick, modifier = Modifier.padding(top = 50.dp, start = 16.dp)
             ) {
                 Icon(
                     painterResource(R.drawable.ic_back),
@@ -107,7 +129,7 @@ fun RegisterScreen(
 
             OutlinedTextField(
                 value = state.email,
-                onValueChange = { viewModel.onEvent(RegisterEvent.EmailChanged(it)) },
+                onValueChange = onEmailChanged,
                 placeholder = {
                     Text(
                         text = stringResource(R.string.email),
@@ -120,12 +142,10 @@ fun RegisterScreen(
                     .padding(horizontal = 16.dp)
                     .border(BorderStroke(2.dp, Color.Black), shape = RectangleShape),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color.Black,
-                    unfocusedBorderColor = Color.Black
+                    focusedBorderColor = Color.Black, unfocusedBorderColor = Color.Black
                 ),
                 textStyle = TextStyle(
-                    color = Color.Black,
-                    fontSize = 16.sp
+                    color = Color.Black, fontSize = 16.sp
                 ),
                 maxLines = 1
             )
@@ -134,7 +154,7 @@ fun RegisterScreen(
 
             OutlinedTextField(
                 value = state.password,
-                onValueChange = { viewModel.onEvent(RegisterEvent.PasswordChanged(it)) },
+                onValueChange = onPasswordChanged,
                 placeholder = {
                     Text(
                         text = stringResource(R.string.password),
@@ -147,19 +167,17 @@ fun RegisterScreen(
                     .padding(horizontal = 16.dp)
                     .border(BorderStroke(2.dp, Color.Black), shape = RectangleShape),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color.Black,
-                    unfocusedBorderColor = Color.Black
+                    focusedBorderColor = Color.Black, unfocusedBorderColor = Color.Black
                 ),
                 textStyle = TextStyle(
-                    color = Color.Black,
-                    fontSize = 16.sp
+                    color = Color.Black, fontSize = 16.sp
                 ),
                 maxLines = 1,
                 visualTransformation = PasswordVisualTransformation()
             )
 
             Button(
-                onClick = { viewModel.onEvent(RegisterEvent.NextClicked) },
+                onClick = onNextClicked,
                 modifier = Modifier
                     .padding(16.dp)
                     .fillMaxWidth()
@@ -168,19 +186,24 @@ fun RegisterScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Black)
             ) {
                 Text(
-                    text = stringResource(R.string.next),
-                    color = Color.White,
-                    fontSize = 16.sp
+                    text = stringResource(R.string.sign_up), color = Color.White, fontSize = 16.sp
                 )
             }
         }
     }
 }
 
-//@Preview(showBackground = true)
-//@Composable
-//fun RegisterScreenPreview() {
-//    HomeworksTbcTheme {
-//        RegisterScreen()
-//    }
-//}
+@Preview(showBackground = true)
+@Composable
+fun RegisterScreenPreview() {
+    HomeworksTbcTheme {
+        RegisterContent(
+            state = RegisterState(email = "test@test.com", password = "kdopsakdospa"),
+            onBackClick = {},
+            snackbarHostState = remember { SnackbarHostState() },
+            onEmailChanged = {},
+            onPasswordChanged = {},
+            onNextClicked = {}
+        )
+    }
+}

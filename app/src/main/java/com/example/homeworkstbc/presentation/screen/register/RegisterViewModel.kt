@@ -1,10 +1,23 @@
 package com.example.homeworkstbc.presentation.screen.register
 
 import android.util.Patterns.EMAIL_ADDRESS
+import com.example.homeworkstbc.domain.usecase.register.RegisterUseCase
+import com.example.homeworkstbc.domain.usecase.validator.EmailValidatorUseCase
+import com.example.homeworkstbc.domain.usecase.validator.EmptyFieldsValidator
+import com.example.homeworkstbc.domain.usecase.validator.PasswordValidatorUseCase
 import com.example.homeworkstbc.presentation.common.BaseViewModel
 import com.example.homeworkstbc.presentation.common.StringEnum
+import com.example.homeworkstbc.presentation.screen.login.LoginSideEffect
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 
-class RegisterViewModel : BaseViewModel<RegisterState, RegisterEvent, RegisterSideEffect>(
+@HiltViewModel
+class RegisterViewModel @Inject constructor(
+    private val registerUseCase: RegisterUseCase,
+    private val emailValidatorUseCase: EmailValidatorUseCase,
+    private val passwordValidatorUseCase: PasswordValidatorUseCase,
+    private val emptyFieldsValidator: EmptyFieldsValidator
+) : BaseViewModel<RegisterState, RegisterEvent, RegisterSideEffect>(
     initialState = RegisterState()
 ) {
     override fun onEvent(event: RegisterEvent) {
@@ -25,17 +38,39 @@ class RegisterViewModel : BaseViewModel<RegisterState, RegisterEvent, RegisterSi
         val currentEmail = state.value.email
         val currentPassword = state.value.password
 
-        val isEmailValid = EMAIL_ADDRESS.matcher(currentEmail).matches()
-        val isPasswordValid = currentPassword.length >= 8
+        val isEmailValid = emailValidatorUseCase.invoke(currentEmail)
+        val isPasswordValid = passwordValidatorUseCase.invoke(currentPassword)
+        val emptyFieldsValidator = emptyFieldsValidator.invoke(currentEmail, currentPassword)
 
-        if (isEmailValid && isPasswordValid) {
-            emitSideEffect(RegisterSideEffect.NavigateToUserName)
-        } else {
-            val errorMsg = when {
-                !isEmailValid -> StringEnum.INCORRECT_EMAIL
-                else -> StringEnum.INCORRECT_PASSWORD
+        when {
+            emptyFieldsValidator -> {
+                emitSideEffect(RegisterSideEffect.ShowSnackbar(StringEnum.EMPTY_FIELDS))
+                return
             }
-            emitSideEffect(RegisterSideEffect.ShowSnackbar(errorMsg))
+            !isEmailValid -> {
+                emitSideEffect(RegisterSideEffect.ShowSnackbar(StringEnum.INCORRECT_EMAIL))
+                return
+            }
+            !isPasswordValid -> {
+                emitSideEffect(RegisterSideEffect.ShowSnackbar(StringEnum.INCORRECT_PASSWORD))
+                return
+            }
         }
+
+        handleResponse(
+            apiCall = { registerUseCase.invoke(currentEmail, currentPassword) },
+            onSuccess = {
+                updateState { it.copy(isLoading = false) }
+                emitSideEffect(RegisterSideEffect.NavigateToHome)
+            },
+            onError = {
+                updateState { it.copy(isLoading = false) }
+                emitSideEffect(RegisterSideEffect.ShowSnackbar(StringEnum.SOMETHING_WRONG))
+            },
+            onLoading = {
+                updateState { it.copy(isLoading = it.isLoading) }
+            }
+        )
+
     }
 }

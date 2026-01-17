@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.ksp)
     id("com.google.dagger.hilt.android")
     alias(libs.plugins.kotlin.compose)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -73,6 +74,7 @@ dependencies {
         // Dependency Injection (Hilt)
         implementation(libs.hilt.android)
         ksp(libs.hilt.android.compiler)
+        implementation(libs.androidx.hilt.navigation.compose)
 
         // Image Loading (Coil)
         implementation(libs.coil)
@@ -88,5 +90,9 @@ dependencies {
         androidTestImplementation(platform(libs.androidx.compose.bom))
         androidTestImplementation(libs.androidx.ui.test.junit4)
         debugImplementation(libs.androidx.ui.test.manifest)
+
+        // Firebase
+        implementation(platform(libs.firebase.bom))
+        implementation(libs.firebase.auth)
     }
 }

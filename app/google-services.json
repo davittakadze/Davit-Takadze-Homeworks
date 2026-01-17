@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "962213509765",
+    "project_id": "compose-category-app",
+    "storage_bucket": "compose-category-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:962213509765:android:670b376c8acc2b568287ec",
+        "android_client_info": {
+          "package_name": "com.example.homeworkstbc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVhIo7emolo4Tlca6qeFSkEonC8gRVMvY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
