@@ -23,7 +23,7 @@ class HandleResponse @Inject constructor() {
         emit(Resource.Loading(loading = false))
     }
 
-    suspend fun <T: Any> safeAuthCall(call: suspend () -> T) = flow {
+    fun <T: Any> safeAuthCall(call: suspend () -> T) = flow {
         emit(Resource.Loading(loading = true))
         try {
             val result = call()

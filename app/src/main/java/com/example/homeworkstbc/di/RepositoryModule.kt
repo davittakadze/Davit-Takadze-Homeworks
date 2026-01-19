@@ -1,8 +1,12 @@
 package com.example.homeworkstbc.di
 
+import com.example.homeworkstbc.data.repository.category.CategoryRepositoryImpl
 import com.example.homeworkstbc.data.repository.log_in.LogInRepositoryImpl
+import com.example.homeworkstbc.data.repository.product.ProductRepositoryImpl
 import com.example.homeworkstbc.data.repository.register.RegisterRepositoryImpl
+import com.example.homeworkstbc.domain.repository.CategoryRepository
 import com.example.homeworkstbc.domain.repository.LogInRepository
+import com.example.homeworkstbc.domain.repository.ProductRepository
 import com.example.homeworkstbc.domain.repository.RegisterRepository
 import dagger.Binds
 import dagger.Module
@@ -20,5 +24,13 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindRegisterRepository(impl: RegisterRepositoryImpl): RegisterRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProductRepository(impl: ProductRepositoryImpl): ProductRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
 
 }

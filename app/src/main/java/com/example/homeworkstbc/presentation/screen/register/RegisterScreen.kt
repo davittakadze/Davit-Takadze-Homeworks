@@ -198,7 +198,7 @@ private fun RegisterContent(
 fun RegisterScreenPreview() {
     HomeworksTbcTheme {
         RegisterContent(
-            state = RegisterState(email = "test@test.com", password = "kdopsakdospa"),
+            state = RegisterState(email = "test@test.com", password = "magariparoli"),
             onBackClick = {},
             snackbarHostState = remember { SnackbarHostState() },
             onEmailChanged = {},

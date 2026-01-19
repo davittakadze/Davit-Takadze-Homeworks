@@ -79,6 +79,7 @@ dependencies {
         // Image Loading (Coil)
         implementation(libs.coil)
         implementation(libs.coil.svg)
+        implementation(libs.coil.compose)
 
         // DataStore
         implementation(libs.androidx.datastore.preferences)

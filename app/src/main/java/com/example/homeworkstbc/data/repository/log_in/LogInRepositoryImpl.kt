@@ -2,8 +2,8 @@ package com.example.homeworkstbc.data.repository.log_in
 
 import com.example.homeworkstbc.data.common.HandleResponse
 import com.example.homeworkstbc.data.mapper.base.asResource
-import com.example.homeworkstbc.data.mapper.log_in.toDomain
-import com.example.homeworkstbc.data.remote.model.AuthDto
+import com.example.homeworkstbc.data.mapper.auth.toDomain
+import com.example.homeworkstbc.data.remote.model.auth.AuthDto
 import com.example.homeworkstbc.domain.model.GetToken
 import com.example.homeworkstbc.domain.common.Resource
 import com.example.homeworkstbc.domain.repository.LogInRepository

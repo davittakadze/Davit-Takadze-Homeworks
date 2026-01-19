@@ -1,13 +1,11 @@
 package com.example.homeworkstbc.presentation.screen.register
 
-import android.util.Patterns.EMAIL_ADDRESS
 import com.example.homeworkstbc.domain.usecase.register.RegisterUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmailValidatorUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmptyFieldsValidator
 import com.example.homeworkstbc.domain.usecase.validator.PasswordValidatorUseCase
 import com.example.homeworkstbc.presentation.common.BaseViewModel
 import com.example.homeworkstbc.presentation.common.StringEnum
-import com.example.homeworkstbc.presentation.screen.login.LoginSideEffect
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 

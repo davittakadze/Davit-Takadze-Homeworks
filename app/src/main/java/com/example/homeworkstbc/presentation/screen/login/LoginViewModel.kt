@@ -1,9 +1,5 @@
 package com.example.homeworkstbc.presentation.screen.login
 
-import android.util.Log
-import android.util.Patterns.EMAIL_ADDRESS
-import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.homeworkstbc.domain.usecase.log_in.LogInUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmailValidatorUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmptyFieldsValidator
@@ -12,7 +8,6 @@ import com.example.homeworkstbc.presentation.common.BaseViewModel
 import com.example.homeworkstbc.presentation.common.StringEnum
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
-import kotlinx.coroutines.launch
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
@@ -71,7 +66,7 @@ class LoginViewModel @Inject constructor(
                 emitSideEffect(LoginSideEffect.ShowSnackbar(StringEnum.SOMETHING_WRONG))
             },
             onLoading = {
-                updateState { it.copy(isLoading = it.isLoading) }
+                updateState { it.copy(isLoading = true) }
             }
         )
     }
