@@ -1,5 +1,6 @@
 package com.example.homeworkstbc.presentation.screen.login
 
+import com.example.homeworkstbc.domain.usecase.datastore.SaveTokenUseCase
 import com.example.homeworkstbc.domain.usecase.log_in.LogInUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmailValidatorUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmptyFieldsValidator
@@ -14,7 +15,8 @@ class LoginViewModel @Inject constructor(
     private val emailValidatorUseCase: EmailValidatorUseCase,
     private val passwordValidatorUseCase: PasswordValidatorUseCase,
     private val logInUseCase: LogInUseCase,
-    private val emptyFieldsValidator: EmptyFieldsValidator
+    private val emptyFieldsValidator: EmptyFieldsValidator,
+    private val saveTokenUseCase: SaveTokenUseCase
 ) : BaseViewModel<LoginState, LoginEvent, LoginSideEffect>(
     initialState = LoginState()
 ) {
@@ -57,8 +59,9 @@ class LoginViewModel @Inject constructor(
 
         handleResponse(
             apiCall = { logInUseCase.invoke(currentEmail, currentPassword) },
-            onSuccess = {
+            onSuccess = { resource ->
                 updateState { it.copy(isLoading = false) }
+                saveTokenUseCase.invoke(resource.token)
                 emitSideEffect(LoginSideEffect.NavigateToHome)
             },
             onError = {

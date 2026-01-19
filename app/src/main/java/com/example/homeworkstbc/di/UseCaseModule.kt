@@ -1,6 +1,10 @@
 package com.example.homeworkstbc.di
 
+import com.example.homeworkstbc.domain.repository.DataStoreRepository
 import com.example.homeworkstbc.domain.repository.ProductRepository
+import com.example.homeworkstbc.domain.usecase.datastore.ClearDataStoreUseCase
+import com.example.homeworkstbc.domain.usecase.datastore.GetTokenUseCase
+import com.example.homeworkstbc.domain.usecase.datastore.SaveTokenUseCase
 import com.example.homeworkstbc.domain.usecase.product.GetProductsUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmailValidatorUseCase
 import com.example.homeworkstbc.domain.usecase.validator.EmptyFieldsValidator
@@ -36,5 +40,22 @@ object UseCaseModule {
     @Singleton
     fun provideGetProductsUseCase(productRepository: ProductRepository): GetProductsUseCase {
         return GetProductsUseCase(productRepository)
+    }
+    @Provides
+    @Singleton
+    fun provideClearDataStoreUseCase(dataStoreRepository: DataStoreRepository): ClearDataStoreUseCase {
+        return ClearDataStoreUseCase(dataStoreRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGetTokenUseCase(dataStoreRepository: DataStoreRepository): GetTokenUseCase {
+        return GetTokenUseCase(dataStoreRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSaveTokenUseCase(dataStoreRepository: DataStoreRepository): SaveTokenUseCase {
+        return SaveTokenUseCase(dataStoreRepository)
     }
 }

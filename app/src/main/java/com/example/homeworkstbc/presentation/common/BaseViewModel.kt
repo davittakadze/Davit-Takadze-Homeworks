@@ -35,7 +35,7 @@ abstract class BaseViewModel<State, Event ,SideEffect>(
 
     protected fun <T : Any> handleResponse(
         apiCall: suspend () -> Flow<Resource<T>>,
-        onSuccess: (T) -> Unit,
+        onSuccess: suspend (T) -> Unit,
         onError: ((String) -> Unit)? = null,
         onLoading: (Resource.Loading<T>) -> Unit,
     ) {

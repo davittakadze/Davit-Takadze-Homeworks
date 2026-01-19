@@ -4,12 +4,15 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.homeworkstbc.presentation.screen.home.HomeScreen
 import com.example.homeworkstbc.presentation.screen.login.LoginScreen
 import com.example.homeworkstbc.presentation.screen.register.RegisterScreen
+import com.example.homeworkstbc.presentation.screen.splash.SplashScreen
+import com.example.homeworkstbc.presentation.screen.splash.SplashViewModel
 import com.example.homeworkstbc.presentation.screen.start.StartScreen
 
 @Composable
@@ -18,7 +21,7 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Home,
+        startDestination = Splash,
         enterTransition = { fadeIn(animationSpec = tween(300)) },
         exitTransition = { fadeOut(animationSpec = tween(30)) }
     ) {
@@ -53,6 +56,21 @@ fun AppNavigation() {
 
         composable<Home> {
             HomeScreen()
+        }
+
+        composable<Splash> {
+            SplashScreen(
+                navigateToHome = {
+                    navController.navigate(Home) {
+                        popUpTo(Splash) { inclusive = true }
+                    }
+                },
+                navigateToStart = {
+                    navController.navigate(Start) {
+                        popUpTo(Splash) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }
