@@ -101,7 +101,7 @@ private fun HomeContent(
 }
 
 @Composable
-fun CategoryItem(category: Category, onClick: () -> Unit) {
+private fun CategoryItem(category: Category, onClick: () -> Unit) {
     val categoryBackgroundColor = if (category.isSelected) Green else CategoryBg
     val categoryTextColor = if (category.isSelected) Color.White else CategoryTextColor
 
@@ -122,7 +122,7 @@ fun CategoryItem(category: Category, onClick: () -> Unit) {
 }
 
 @Composable
-fun ProductItem(product: Product, onClick: () -> Unit) {
+private fun ProductItem(product: Product, onClick: () -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Box(
             modifier = Modifier
@@ -159,7 +159,7 @@ fun ProductItem(product: Product, onClick: () -> Unit) {
 }
 
 @Composable
-fun FavoriteButton(
+private fun FavoriteButton(
     modifier: Modifier,
     isFavorite: Boolean,
     onClick: () -> Unit
