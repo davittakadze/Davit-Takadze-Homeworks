@@ -4,15 +4,15 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.homeworkstbc.presentation.MainScreen
 import com.example.homeworkstbc.presentation.screen.home.HomeScreen
 import com.example.homeworkstbc.presentation.screen.login.LoginScreen
+import com.example.homeworkstbc.presentation.screen.profile.ProfileScreen
 import com.example.homeworkstbc.presentation.screen.register.RegisterScreen
 import com.example.homeworkstbc.presentation.screen.splash.SplashScreen
-import com.example.homeworkstbc.presentation.screen.splash.SplashViewModel
 import com.example.homeworkstbc.presentation.screen.start.StartScreen
 
 @Composable
@@ -36,7 +36,7 @@ fun AppNavigation() {
             LoginScreen(
                 onBackClick = { navController.popBackStack() },
                 navigateToHome = {
-                    navController.navigate(Home) {
+                    navController.navigate(Main) {
                         popUpTo(navController.graph.startDestinationId) { inclusive = true }
                     }
                 }
@@ -47,7 +47,7 @@ fun AppNavigation() {
             RegisterScreen(
                 onBackClick = { navController.popBackStack() },
                 onSignUpClick = {
-                    navController.navigate(Home){
+                    navController.navigate(Main){
                         popUpTo(navController.graph.startDestinationId) { inclusive = true }
                     }
                 }
@@ -58,10 +58,24 @@ fun AppNavigation() {
             HomeScreen()
         }
 
+        composable<Profile> {
+            ProfileScreen(
+                onLogoutClick = {
+                    navController.navigate(Start) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable<Main> {
+            MainScreen(navController)
+        }
+
         composable<Splash> {
             SplashScreen(
                 navigateToHome = {
-                    navController.navigate(Home) {
+                    navController.navigate(Main) {
                         popUpTo(Splash) { inclusive = true }
                     }
                 },
