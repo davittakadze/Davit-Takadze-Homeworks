@@ -1,5 +1,8 @@
 package com.example.homeworkstbc.data.remote.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class OrderDto(
     val orderId: Int,
     val trackingNumber: String,
