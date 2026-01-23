@@ -24,12 +24,16 @@ android {
     }
 
     buildTypes {
-        release {
+        getByName("release") {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("String", "BASE_URL", "\"https://mocki.io/v1/\"")
+        }
+        getByName("debug") {
+            buildConfigField("String", "BASE_URL", "\"https://mocki.io/v1/\"")
         }
     }
     compileOptions {
@@ -46,6 +50,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -64,6 +69,7 @@ dependencies {
         implementation(libs.androidx.ui.tooling.preview)
         debugImplementation(libs.androidx.ui.tooling)
         implementation(libs.androidx.navigation.compose)
+        implementation(libs.androidx.hilt.navigation.compose)
 
         // Networking (Retrofit, OkHttp)
         implementation(libs.retrofit2.kotlinx.serialization.converter)
@@ -77,6 +83,7 @@ dependencies {
         // Image Loading (Coil)
         implementation(libs.coil)
         implementation(libs.coil.svg)
+        implementation(libs.coil.compose)
 
         // DataStore
         implementation(libs.androidx.datastore.preferences)
