@@ -21,7 +21,7 @@ abstract class BaseViewModel<State, Event ,SideEffect>(
     private val _sideEffect by lazy { Channel<SideEffect>() }
     val sideEffect: Flow<SideEffect> by lazy { _sideEffect.receiveAsFlow() }
 
-    protected fun updateState(update: (State) -> State) {
+    fun updateState(update: (State) -> State) {
         _state.value = update(_state.value)
     }
 
