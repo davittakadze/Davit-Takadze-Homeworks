@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.homeworkstbc.presentation.theme.Typography
 
 @Composable
 fun ButtonStatus(
@@ -37,7 +38,7 @@ fun ButtonStatus(
             Text(
                 text = text,
                 color = colorText,
-                style = MaterialTheme.typography.bodyLarge,
+                style = Typography.bodySmall,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
             )
         }
