@@ -28,7 +28,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.presentation.screen.chat.ChatState
+import com.example.homeworkstbc.presentation.theme.DarkGreen
+import com.example.homeworkstbc.presentation.theme.Gray
 import com.example.homeworkstbc.presentation.theme.Green
+import com.example.homeworkstbc.presentation.theme.Radius.radius20
 import com.example.homeworkstbc.presentation.theme.Spacing.space16
 import com.example.homeworkstbc.presentation.theme.White
 
@@ -47,8 +50,8 @@ fun TopBarSearch(
             modifier = Modifier
                 .weight(1f)
                 .height(70.dp),
-            color = Color(0xFF1F2C34),
-            shape = RoundedCornerShape(20.dp)
+            color = DarkGreen,
+            shape = RoundedCornerShape(radius20)
         ) {
             BasicTextField(
                 value = state.searchQuery,
@@ -76,7 +79,7 @@ fun TopBarSearch(
                             if (state.searchQuery.isEmpty()) {
                                 Text(
                                     text = stringResource(R.string.search),
-                                    color = Color.Gray,
+                                    color = Gray,
                                     fontSize = 18.sp
                                 )
                             }
@@ -92,14 +95,14 @@ fun TopBarSearch(
             modifier = Modifier
                 .size(70.dp)
                 .background(
-                    color = Green, shape = RoundedCornerShape(20.dp)
+                    color = Green, shape = RoundedCornerShape(radius20)
                 )
                 .clickable { }, contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.search_ic),
                 contentDescription = "Filter",
-                tint = Color.White,
+                tint = White,
                 modifier = Modifier.size(24.dp)
             )
         }

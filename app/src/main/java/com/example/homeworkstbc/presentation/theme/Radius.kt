@@ -1,4 +1,7 @@
 package com.example.homeworkstbc.presentation.theme
 
-class Radius {
+import androidx.compose.ui.unit.dp
+
+object Radius {
+    val radius20 = 20.dp
 }
