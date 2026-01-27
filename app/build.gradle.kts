@@ -24,12 +24,16 @@ android {
     }
 
     buildTypes {
-        release {
+        getByName("release") {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("String", "BASE_URL", "\"https://b3a5ff42-2e26-463e-ab7a-408f34e7b408.mock.pstmn.io/\"")
+        }
+        getByName("debug") {
+            buildConfigField("String", "BASE_URL", "\"https://b3a5ff42-2e26-463e-ab7a-408f34e7b408.mock.pstmn.io/\"")
         }
     }
     compileOptions {
@@ -46,6 +50,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -64,6 +69,7 @@ dependencies {
         implementation(libs.androidx.ui.tooling.preview)
         debugImplementation(libs.androidx.ui.tooling)
         implementation(libs.androidx.navigation.compose)
+        implementation(libs.material3)
 
         // Networking (Retrofit, OkHttp)
         implementation(libs.retrofit2.kotlinx.serialization.converter)
@@ -73,10 +79,12 @@ dependencies {
         // Dependency Injection (Hilt)
         implementation(libs.hilt.android)
         ksp(libs.hilt.android.compiler)
+        implementation(libs.androidx.hilt.navigation.compose)
 
         // Image Loading (Coil)
         implementation(libs.coil)
         implementation(libs.coil.svg)
+        implementation(libs.coil.compose)
 
         // DataStore
         implementation(libs.androidx.datastore.preferences)
@@ -88,5 +96,11 @@ dependencies {
         androidTestImplementation(platform(libs.androidx.compose.bom))
         androidTestImplementation(libs.androidx.ui.test.junit4)
         debugImplementation(libs.androidx.ui.test.manifest)
+
+        testImplementation(libs.junit)
+        testImplementation(libs.mockk.v1138)
+        testImplementation(libs.kotlinx.coroutines.test.v173)
+        testImplementation(libs.turbine)
+        testImplementation(libs.androidx.core.testing)
     }
 }

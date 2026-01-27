@@ -12,5 +12,6 @@
     <string name="privacy_policy">By signing up, you agree to Photo’s Terms of Service and Privacy Policy.</string>
     <string name="incorrect_email">Incorrect email</string>
     <string name="incorrect_password">Password must be at least 8 characters</string>
+    <string name="statistics">Statistics</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>
