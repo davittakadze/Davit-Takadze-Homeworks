@@ -73,10 +73,12 @@ dependencies {
         // Dependency Injection (Hilt)
         implementation(libs.hilt.android)
         ksp(libs.hilt.android.compiler)
+        implementation(libs.androidx.hilt.navigation.compose)
 
         // Image Loading (Coil)
         implementation(libs.coil)
         implementation(libs.coil.svg)
+        implementation(libs.coil.compose)
 
         // DataStore
         implementation(libs.androidx.datastore.preferences)
@@ -88,5 +90,11 @@ dependencies {
         androidTestImplementation(platform(libs.androidx.compose.bom))
         androidTestImplementation(libs.androidx.ui.test.junit4)
         debugImplementation(libs.androidx.ui.test.manifest)
+
+        testImplementation(libs.junit)
+        testImplementation(libs.mockk)
+        testImplementation(libs.kotlinx.coroutines.test)
+        testImplementation(libs.turbine)
+        testImplementation(libs.androidx.core.testing)
     }
 }
