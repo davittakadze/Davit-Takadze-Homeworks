@@ -1,7 +1,5 @@
 package com.example.homeworkstbc.presentation.screen.feed
 
-import android.util.Log
-import androidx.activity.result.launch
 import androidx.lifecycle.viewModelScope
 import com.example.homeworkstbc.domain.model.GetPost
 import com.example.homeworkstbc.domain.model.GetStory
@@ -49,8 +47,8 @@ class FeedViewModel @Inject constructor(
                     )
                 }
             },
-            onLoading = {
-                updateState { it.copy(loader = true) }
+            onLoading = { resource ->
+                updateState { it.copy(loader = resource.loading) }
             }
         )
     }
@@ -76,10 +74,9 @@ class FeedViewModel @Inject constructor(
                     )
                 }
             },
-            onLoading = {
-                updateState { it.copy(loader = true) }
+            onLoading = { resource ->
+                updateState { it.copy(loader = resource.loading) }
             }
         )
     }
-
 }

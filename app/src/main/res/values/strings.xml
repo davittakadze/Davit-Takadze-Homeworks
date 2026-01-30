@@ -13,5 +13,8 @@
     <string name="incorrect_email">Incorrect email</string>
     <string name="incorrect_password">Password must be at least 8 characters</string>
     <string name="write_comment">Write comment...</string>
+    <string name="comments">%1$d Comments</string>
+    <string name="likes">%1$d Likes</string>
+    <string name="share">Share</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

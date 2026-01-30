@@ -9,13 +9,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.homeworkstbc.R
 import com.example.homeworkstbc.presentation.theme.AppTheme
@@ -38,21 +38,21 @@ fun PostFooter(
         ) {
             FooterInteractionItem(
                 icon = R.drawable.ic_message,
-                text = "$commentCount Comments",
+                text = stringResource(R.string.comments, commentCount),
             )
 
             Spacer(modifier = Modifier.width(24.dp))
 
             FooterInteractionItem(
                 icon = R.drawable.ic_favorite,
-                text = "$likeCount Likes",
+                text = stringResource(R.string.likes, likeCount),
             )
 
             Spacer(modifier = Modifier.width(24.dp))
 
             FooterInteractionItem(
                 icon = R.drawable.ic_share,
-                text = "Share",
+                text = stringResource(R.string.share),
             )
         }
     }

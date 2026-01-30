@@ -96,10 +96,11 @@ dependencies {
         androidTestImplementation(libs.androidx.ui.test.junit4)
         debugImplementation(libs.androidx.ui.test.manifest)
 
-        testImplementation(libs.junit)
         testImplementation(libs.mockk)
         testImplementation(libs.kotlinx.coroutines.test)
         testImplementation(libs.turbine)
-        testImplementation(libs.androidx.core.testing)
+        testImplementation(libs.junit)
+        testImplementation(libs.junit.jupiter.api)
+        testRuntimeOnly(libs.junit.jupiter.engine)
     }
 }

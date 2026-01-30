@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,31 +62,42 @@ fun FeedScreen(
 
 @Composable
 private fun FeedContent(state: FeedState) {
-    LazyColumn(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.background)
-            .systemBarsPadding()
+            .systemBarsPadding(),
+        contentAlignment = Alignment.Center
     ) {
-        item {
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+        if (state.loader) {
+            CircularProgressIndicator(
+                color = AppTheme.colors.textPrimary
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize()
             ) {
-                items(state.stories, key = { it.id }) { story ->
-                    StoryItem(story = story)
+                item {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 18.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(state.stories, key = { it.id }) { story ->
+                            StoryItem(story = story)
+                        }
+                    }
+                }
+
+                items(state.posts, key = { it.id }) { post ->
+                    PostItem(post = post)
                 }
             }
-        }
-
-        items(state.posts, key = { it.id }) { post ->
-            PostItem(post = post)
         }
     }
 }
 
 @Composable
-fun PostItem(post: Post) {
+private fun PostItem(post: Post) {
     Card(
         modifier = Modifier
             .padding(top = 24.dp, start = 18.dp, end = 18.dp)
