@@ -3,28 +3,32 @@ package com.example.homeworkstbc.data.common
 import com.example.homeworkstbc.domain.common.Resource
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
 import retrofit2.Response
+import java.io.IOException
 
-class HandleResponse @Inject constructor() {
-    fun <T : Any> safeApiCall(call: suspend () -> Response<T>) = flow {
-        emit(Resource.Loading(loading = true))
+class HandleResponse @Inject constructor(){
+    fun <T> safeApiCall(apiCall: suspend () -> Response<T>) = flow {
+        emit(Resource.Loading(true))
         try {
-            val response = call()
-            val body = response.body()
-            if (response.isSuccessful && body != null) {
-                emit(Resource.Success(data = body))
+            val response = apiCall()
+            if (response.isSuccessful) {
+                val body = response.body()
+                if (body != null) {
+                    emit(Resource.Success(body))
+                } else {
+                    emit(Resource.Error("Empty response"))
+                }
             } else {
-                emit(Resource.Error(message = response.errorBody()?.string() ?: ""))
+                emit(Resource.Error(response.errorBody()?.string().orEmpty()))
             }
-        } catch (e: SerializationException) {
-            emit(Resource.Error(message = e.message ?: ""))
-        } catch (e: HttpException) {
-            emit(Resource.Error(message = e.message ?: ""))
-        } catch (e: Throwable) {
-            emit(Resource.Error(message = e.message ?: ""))
+        } catch (e: Exception) {
+            when(e){
+                is IOException -> emit(Resource.Error(e.message.orEmpty()))
+                is HttpException -> emit(Resource.Error(e.message.orEmpty()))
+                else ->  emit(Resource.Error(e.message.orEmpty()))
+            }
         }
-        emit(Resource.Loading(loading = false))
+        emit(Resource.Loading(false))
     }
 }

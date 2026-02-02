@@ -24,12 +24,16 @@ android {
     }
 
     buildTypes {
-        release {
+        getByName("release") {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("String", "BASE_URL", "\"https://3effc900-ae7f-4923-a53d-9f72f300bd74.mock.pstmn.io/\"")
+        }
+        getByName("debug") {
+            buildConfigField("String", "BASE_URL", "\"https://3effc900-ae7f-4923-a53d-9f72f300bd74.mock.pstmn.io/\"")
         }
     }
     compileOptions {
@@ -46,6 +50,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
