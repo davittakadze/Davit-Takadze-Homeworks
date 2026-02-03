@@ -23,19 +23,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
-        getByName("release") {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-            buildConfigField("String", "BASE_URL", "\"https://3effc900-ae7f-4923-a53d-9f72f300bd74.mock.pstmn.io/\"")
-        }
-        getByName("debug") {
-            buildConfigField("String", "BASE_URL", "\"https://3effc900-ae7f-4923-a53d-9f72f300bd74.mock.pstmn.io/\"")
-        }
-    }
+//    buildTypes {
+//        getByName("release") {
+//            isMinifyEnabled = false
+//            proguardFiles(
+//                getDefaultProguardFile("proguard-android-optimize.txt"),
+//                "proguard-rules.pro"
+//            )
+//            buildConfigField(
+//                "String",
+//                "BASE_URL",
+//                "\"https://3effc900-ae7f-4923-a53d-9f72f300bd74.mock.pstmn.io/\""
+//            )
+//        }
+//        getByName("debug") {
+//            buildConfigField(
+//                "String",
+//                "BASE_URL",
+//                "\"https://3effc900-ae7f-4923-a53d-9f72f300bd74.mock.pstmn.io/\""
+//            )
+//        }
+//    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -55,51 +63,60 @@ android {
 }
 
 dependencies {
-    dependencies {
-        // Core & Lifecycle
-        implementation(libs.androidx.core.ktx)
-        implementation(libs.androidx.lifecycle.runtime.ktx)
-        implementation(libs.androidx.activity.compose)
+    // Core & Lifecycle
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
 
-        // Jetpack Compose
-        implementation(platform(libs.androidx.compose.bom))
-        implementation(libs.androidx.ui)
-        implementation(libs.androidx.ui.graphics)
-        implementation(libs.androidx.material3)
-        implementation(libs.androidx.ui.tooling.preview)
-        debugImplementation(libs.androidx.ui.tooling)
-        implementation(libs.androidx.navigation.compose)
+    // Jetpack Compose
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.material3)
+    implementation(libs.androidx.ui.tooling.preview)
+    debugImplementation(libs.androidx.ui.tooling)
+    implementation(libs.androidx.navigation.compose)
 
-        // Networking (Retrofit, OkHttp)
-        implementation(libs.retrofit2.kotlinx.serialization.converter)
-        implementation(libs.logging.interceptor)
-        implementation(libs.kotlinx.serialization.json)
+    // Networking (Retrofit, OkHttp)
+    implementation(libs.retrofit2.kotlinx.serialization.converter)
+    implementation(libs.logging.interceptor)
+    implementation(libs.kotlinx.serialization.json)
 
-        // Dependency Injection (Hilt)
-        implementation(libs.hilt.android)
-        ksp(libs.hilt.android.compiler)
-        implementation(libs.androidx.hilt.navigation.compose)
+    // Dependency Injection (Hilt)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
 
-        // Image Loading (Coil)
-        implementation(libs.coil)
-        implementation(libs.coil.svg)
-        implementation(libs.coil.compose)
+    // Image Loading (Coil)
+    implementation(libs.coil)
+    implementation(libs.coil.svg)
+    implementation(libs.coil.compose)
 
-        // DataStore
-        implementation(libs.androidx.datastore.preferences)
+    // DataStore
+    implementation(libs.androidx.datastore.preferences)
 
-        // Testing
-        testImplementation(libs.junit)
-        androidTestImplementation(libs.androidx.junit)
-        androidTestImplementation(libs.androidx.espresso.core)
-        androidTestImplementation(platform(libs.androidx.compose.bom))
-        androidTestImplementation(libs.androidx.ui.test.junit4)
-        debugImplementation(libs.androidx.ui.test.manifest)
+    // Testing
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+    debugImplementation(libs.androidx.ui.test.manifest)
 
-        testImplementation(libs.junit)
-        testImplementation(libs.mockk)
-        testImplementation(libs.kotlinx.coroutines.test)
-        testImplementation(libs.turbine)
-        testImplementation(libs.androidx.core.testing)
-    }
+    testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.androidx.core.testing)
+
+
+    // Modularization
+    implementation(project(":core:data"))
+    implementation(project(":core:domain"))
+    implementation(project(":core:presentation"))
+    implementation(project(":core-resource"))
+    implementation(project(":feature:forms:presentation"))
+    implementation(project(":feature:forms:data"))
+    implementation(project(":feature:forms:domain"))
+    implementation(project(":core-ui"))
 }

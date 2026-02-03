@@ -15,8 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import com.example.core_ui.theme.AppTheme
 import com.example.homeworkstbc.presentation.navigation.AppNavigation
-import com.example.homeworkstbc.presentation.theme.AppTheme
+import com.example.presentation.ObserveAsEvents
+import com.example.presentation.SnackBarController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 

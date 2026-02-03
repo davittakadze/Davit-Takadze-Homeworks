@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.example.homeworkstbc.presentation.navigation.nav_graph.FormsRoute
-import com.example.homeworkstbc.presentation.navigation.nav_graph.formsNavGraph
+import com.example.presentation.nav_graph.FormsRoute
+import com.example.presentation.nav_graph.formsNavGraph
 
 @Composable
 fun AppNavigation(
