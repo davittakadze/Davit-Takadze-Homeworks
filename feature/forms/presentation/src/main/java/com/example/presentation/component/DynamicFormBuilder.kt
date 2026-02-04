@@ -34,6 +34,10 @@ import com.example.core_ui.theme.Black
 import com.example.core_ui.theme.Blue
 import com.example.core_ui.theme.GetTheme
 import com.example.core_ui.theme.Gray
+import com.example.core_ui.theme.Radius.radius12
+import com.example.core_ui.theme.Radius.radius24
+import com.example.core_ui.theme.Spacing.space12
+import com.example.core_ui.theme.Spacing.space24
 import com.example.presentation.screen.form_field.model.FieldType
 import com.example.presentation.screen.form_field.model.FormFieldUI
 
@@ -41,9 +45,8 @@ import com.example.presentation.screen.form_field.model.FormFieldUI
 fun DynamicFormBuilder(
     section: List<List<FormFieldUI>>,
     userAnswers: Map<Int, String>,
-    errorFields: Set<Int>,
     onValueChange: (Int, String) -> Unit,
-    onSubmit: () -> Unit
+    onSubmit: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier
@@ -53,7 +56,7 @@ fun DynamicFormBuilder(
         items(section) { forms ->
 
             Card(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(radius12),
                 elevation = CardDefaults.cardElevation(8.dp),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -83,7 +86,7 @@ fun DynamicFormBuilder(
                             }
                         }
                         if (index < forms.lastIndex) {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(space12))
                         }
                     }
                 }
@@ -91,20 +94,26 @@ fun DynamicFormBuilder(
         }
 
         item {
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(space24))
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                 Button(
                     onClick = onSubmit,
-                    modifier = Modifier.wrapContentWidth().height(48.dp),
-                    shape = RoundedCornerShape(24.dp),
+                    modifier = Modifier
+                        .wrapContentWidth()
+                        .height(48.dp),
+                    shape = RoundedCornerShape(radius24),
                     colors = ButtonDefaults.buttonColors(containerColor = Blue)
                 ) {
-                    Text("Register", color = GetTheme.colors.textPrimary, style = GetTheme.typography.medium)
+                    Text(
+                        "Register",
+                        color = GetTheme.colors.textPrimary,
+                        style = GetTheme.typography.medium
+                    )
                     Spacer(Modifier.width(8.dp))
                     Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(16.dp))
                 }
             }
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(space24))
         }
     }
 }
@@ -131,7 +140,9 @@ private fun MyInputField(
             decorationBox = { innerTextField ->
                 if (value.isEmpty()) {
                     Text(
-                        text = field.hint, color = Gray, style = GetTheme.typography.medium
+                        text = field.hint,
+                        color = Gray,
+                        style = GetTheme.typography.medium
                     )
                 }
                 innerTextField()

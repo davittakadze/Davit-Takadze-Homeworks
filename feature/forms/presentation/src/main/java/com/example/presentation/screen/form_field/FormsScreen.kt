@@ -19,6 +19,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.core_ui.theme.Blue
 import com.example.core_ui.theme.GetTheme
+import com.example.core_ui.theme.Spacing.space12
 import com.example.presentation.component.DynamicFormBuilder
 
 @Composable
@@ -46,7 +47,7 @@ private fun FormsContent(
             .fillMaxSize()
             .background(GetTheme.colors.background)
     ) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(space12))
 
         Row(
             modifier = Modifier
@@ -68,12 +69,11 @@ private fun FormsContent(
 
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(space12))
 
         DynamicFormBuilder(
             section = state.formFields,
             userAnswers = state.userAnswers,
-            errorFields = state.errorFields,
             onValueChange = { fieldId, newValue ->
                 onEvent.invoke(FormsEvent.OnValueChange(fieldId, newValue))
             },
